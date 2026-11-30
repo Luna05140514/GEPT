@@ -189,7 +189,7 @@ button:focus-visible{outline:3px solid var(--sky400);outline-offset:2px}
 .passage .note{font-size:14px;color:var(--slate500)}
 .pn{display:inline-grid;place-items:center;min-width:44px;height:28px;padding:0 8px;margin:0 3px;border-radius:9px;background:var(--slate100);border:2px solid var(--slate200);font-weight:700;font-size:15px;color:var(--slate500);vertical-align:2px}
 .pn.cur{background:var(--pink500);border-color:var(--pink600);color:#fff}
-.pn.fill{background:var(--green50);border-color:var(--green500);color:var(--green600);min-width:0}
+.pn.fill{display:inline;height:auto;min-width:0;padding:1px 6px;line-height:1.9;vertical-align:baseline;background:var(--green50);border-color:var(--green500);color:var(--green600);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .chat{display:flex;flex-direction:column;gap:10px}
 .msg{max-width:82%;display:flex;flex-direction:column;gap:2px}
 .msg.r{align-self:flex-end;align-items:flex-end}
@@ -234,6 +234,11 @@ button:focus-visible{outline:3px solid var(--sky400);outline-offset:2px}
 .script{background:#fff;border:2px dashed var(--slate200);border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.6;color:var(--slate700)}
 .script summary{cursor:pointer;font-weight:700;color:var(--violet500)}
 .script p{margin:4px 0}
+.zh-line{font-size:15px;line-height:1.5;color:#b45309;font-weight:600;margin-top:4px;white-space:normal}
+.qbox .zh-line{font-size:16px;text-align:center}
+.opt .oz{display:block;font-size:14px;color:var(--slate500);font-weight:500;margin-top:2px}
+.zhd{margin-top:12px;font-size:16px;line-height:1.75}
+.zhd .zhtext{white-space:pre-line;margin-top:6px;color:var(--slate700)}
 .qpane{display:flex;flex-direction:column;gap:14px}
 .opt .n.letter{font-size:18px}
 .opt.sel{border-color:var(--sky500);background:var(--sky50)}
@@ -440,7 +445,8 @@ function loadAllMistakes() { const a = store.get(K_MISTAKE, []); return Array.is
 /* =============================================================
    英檢模擬考（全民英檢初級）
    ============================================================= */
-const ASSETS = {"L01": "audio/g1l/L01.mp3", "L02": "audio/g1l/L02.mp3", "L03": "audio/g1l/L03.mp3", "L04": "audio/g1l/L04.mp3", "L05": "audio/g1l/L05.mp3", "L06": "audio/g1l/L06.mp3", "L07": "audio/g1l/L07.mp3", "L08": "audio/g1l/L08.mp3", "L09": "audio/g1l/L09.mp3", "L10": "audio/g1l/L10.mp3", "L11": "audio/g1l/L11.mp3", "L12": "audio/g1l/L12.mp3", "L13": "audio/g1l/L13.mp3", "L14": "audio/g1l/L14.mp3", "L15": "audio/g1l/L15.mp3", "L16": "audio/g1l/L16.mp3", "L17": "audio/g1l/L17.mp3", "L18": "audio/g1l/L18.mp3", "L19": "audio/g1l/L19.mp3", "L20": "audio/g1l/L20.mp3", "L21": "audio/g1l/L21.mp3", "L22": "audio/g1l/L22.mp3", "L23": "audio/g1l/L23.mp3", "L24": "audio/g1l/L24.mp3", "L25": "audio/g1l/L25.mp3", "L26": "audio/g1l/L26.mp3", "L27": "audio/g1l/L27.mp3", "L28": "audio/g1l/L28.mp3", "L29": "audio/g1l/L29.mp3", "L30": "audio/g1l/L30.mp3", "P1": "img/g1l/P1.jpg", "P2": "img/g1l/P2.jpg", "P3": "img/g1l/P3.jpg", "P4": "img/g1l/P4.jpg"};
+const ASSETS = {"L01": "audio/g1l/L01.mp3", "L02": "audio/g1l/L02.mp3", "L03": "audio/g1l/L03.mp3", "L04": "audio/g1l/L04.mp3", "L05": "audio/g1l/L05.mp3", "L06": "audio/g1l/L06.mp3", "L07": "audio/g1l/L07.mp3", "L08": "audio/g1l/L08.mp3", "L09": "audio/g1l/L09.mp3", "L10": "audio/g1l/L10.mp3", "L11": "audio/g1l/L11.mp3", "L12": "audio/g1l/L12.mp3", "L13": "audio/g1l/L13.mp3", "L14": "audio/g1l/L14.mp3", "L15": "audio/g1l/L15.mp3", "L16": "audio/g1l/L16.mp3", "L17": "audio/g1l/L17.mp3", "L18": "audio/g1l/L18.mp3", "L19": "audio/g1l/L19.mp3", "L20": "audio/g1l/L20.mp3", "L21": "audio/g1l/L21.mp3", "L22": "audio/g1l/L22.mp3", "L23": "audio/g1l/L23.mp3", "L24": "audio/g1l/L24.mp3", "L25": "audio/g1l/L25.mp3", "L26": "audio/g1l/L26.mp3", "L27": "audio/g1l/L27.mp3", "L28": "audio/g1l/L28.mp3", "L29": "audio/g1l/L29.mp3", "L30": "audio/g1l/L30.mp3", "M01": "audio/g2l/L01.mp3", "M02": "audio/g2l/L02.mp3", "M03": "audio/g2l/L03.mp3", "M04": "audio/g2l/L04.mp3", "M05": "audio/g2l/L05.mp3", "M06": "audio/g2l/L06.mp3", "M07": "audio/g2l/L07.mp3", "M08": "audio/g2l/L08.mp3", "M09": "audio/g2l/L09.mp3", "M10": "audio/g2l/L10.mp3", "M11": "audio/g2l/L11.mp3", "M12": "audio/g2l/L12.mp3", "M13": "audio/g2l/L13.mp3", "M14": "audio/g2l/L14.mp3", "M15": "audio/g2l/L15.mp3", "M16": "audio/g2l/L16.mp3", "M17": "audio/g2l/L17.mp3", "M18": "audio/g2l/L18.mp3", "M19": "audio/g2l/L19.mp3", "M20": "audio/g2l/L20.mp3", "M21": "audio/g2l/L21.mp3", "M22": "audio/g2l/L22.mp3", "M23": "audio/g2l/L23.mp3", "M24": "audio/g2l/L24.mp3", "M25": "audio/g2l/L25.mp3", "M26": "audio/g2l/L26.mp3", "M27": "audio/g2l/L27.mp3", "M28": "audio/g2l/L28.mp3", "M29": "audio/g2l/L29.mp3", "M30": "audio/g2l/L30.mp3", "N01": "audio/g3l/L01.mp3", "N02": "audio/g3l/L02.mp3", "N03": "audio/g3l/L03.mp3", "N04": "audio/g3l/L04.mp3", "N05": "audio/g3l/L05.mp3", "N06": "audio/g3l/L06.mp3", "N07": "audio/g3l/L07.mp3", "N08": "audio/g3l/L08.mp3", "N09": "audio/g3l/L09.mp3", "N10": "audio/g3l/L10.mp3", "N11": "audio/g3l/L11.mp3", "N12": "audio/g3l/L12.mp3", "N13": "audio/g3l/L13.mp3", "N14": "audio/g3l/L14.mp3", "N15": "audio/g3l/L15.mp3", "N16": "audio/g3l/L16.mp3", "N17": "audio/g3l/L17.mp3", "N18": "audio/g3l/L18.mp3", "N19": "audio/g3l/L19.mp3", "N20": "audio/g3l/L20.mp3", "N21": "audio/g3l/L21.mp3", "N22": "audio/g3l/L22.mp3", "N23": "audio/g3l/L23.mp3", "N24": "audio/g3l/L24.mp3", "N25": "audio/g3l/L25.mp3", "N26": "audio/g3l/L26.mp3", "N27": "audio/g3l/L27.mp3", "N28": "audio/g3l/L28.mp3", "N29": "audio/g3l/L29.mp3", "N30": "audio/g3l/L30.mp3", "P1": "img/g1l/P1.jpg", "P2": "img/g1l/P2.jpg", "P3": "img/g1l/P3.jpg", "P4": "img/g1l/P4.jpg", "R2P1": "img/g2l/P1.jpg", "R2P2": "img/g2l/P2.jpg", "R2P3": "img/g2l/P3.jpg", "R3P1": "img/g3l/P1.jpg", "R3P2": "img/g3l/P2.jpg", "R3P3": "img/g3l/P3.jpg", "R3P4": "img/g3l/P4.jpg"};
+const ZH = {"G1L": {"passages": {}, "items": {"1": {"zh": "誰最有可能上這家餐廳？", "oz": ["喜歡速食的男生。", "不吃肉的上班族。", "想吃晚飯、喝咖啡的男子。"], "scriptZh": ["第 1 題，請看圖片 A。", "誰最有可能上這家餐廳？", "A. 喜歡速食的男生。", "B. 不吃肉的上班族。", "C. 想吃晚飯、喝咖啡的男子。"]}, "2": {"zh": "這個標誌牌的目的是什麼？", "oz": ["請大家格外小心。", "鼓勵大家多運動。", "告訴大家機器故障。"], "scriptZh": ["第 2 題，請看圖片 B。", "這個標誌牌的目的是什麼？", "A. 請大家格外小心。", "B. 鼓勵大家多運動。", "C. 告訴大家機器故障。"]}, "3": {"zh": "小女孩在做什麼？", "oz": ["她在摘花。", "她在澆花。", "她在洗手。"], "scriptZh": ["第 3 題，請看圖片 C。", "小女孩在做什麼？", "A. 她在摘花。", "B. 她在澆花。", "C. 她在洗手。"]}, "4": {"zh": "圖片中發生什麼事？", "oz": ["泰德在找他的雨衣。", "珍妮的頭髮淋得很溼。", "泰德在雨中玩耍。"], "scriptZh": ["第 4 及 5 題，請看圖片 D。", "圖片中發生什麼事？", "A. 泰德在找他的雨衣。", "B. 珍妮的頭髮淋得很溼。", "C. 泰德在雨中玩耍。"]}, "5": {"zh": "艾瑞克最有可能在想什麼？", "oz": ["「我把包包放哪了？」", "「我幹嘛不帶傘？」", "「什麼時候會開始下雨？」"], "scriptZh": ["請再看一次圖片 D。", "艾瑞克最有可能在想什麼？", "A. 「我把包包放哪了？」", "B. 「我幹嘛不帶傘？」", "C. 「什麼時候會開始下雨？」"]}, "6": {"zh": "先生，希望您在我們這裡住得滿意。", "oz": ["我計劃住四晚。", "我要去住麗池飯店。", "很滿意，謝謝。"], "scriptZh": ["先生，希望您在我們這裡住得滿意。"]}, "7": {"zh": "下一班火車什麼時候開走？", "oz": ["真慘，我剛好沒趕上。", "大約半小時後。", "離這裡不很遠。"], "scriptZh": ["下一班火車什麼時候開走？"]}, "8": {"zh": "我最近感覺不太舒服。", "oz": ["也許你該去看醫生了。", "對，很晚了。", "我很高興聽到那件事。"], "scriptZh": ["我最近感覺不太舒服。"]}, "9": {"zh": "你覺得明天會下雨嗎？", "oz": ["雨真的下很大。", "不知道。", "我不在乎下雨。"], "scriptZh": ["你覺得明天會下雨嗎？"]}, "10": {"zh": "你為什麼讓我等那麼久？", "oz": ["我得加班。", "你為什麼不把它留著？", "我好幾年沒看到他了。"], "scriptZh": ["你為什麼讓我等那麼久？"]}, "11": {"zh": "這電腦不錯喔。在哪裡買的？", "oz": ["我好像找不到它。", "大約一年前。", "在百貨公司。"], "scriptZh": ["這電腦不錯喔。在哪裡買的？"]}, "12": {"zh": "你覺得這個考試簡單嗎？", "oz": ["我覺得會很難。", "還可以。", "我不能告訴你——那是作弊。"], "scriptZh": ["你覺得這個考試簡單嗎？"]}, "13": {"zh": "我想知道你星期天是否可以送我去機場？", "oz": ["好。幾點？", "你的班機什麼時候到？", "謝謝，太好了！"], "scriptZh": ["我想知道你星期天是否可以送我去機場？"]}, "14": {"zh": "你覺得那家餐廳的東西好吃嗎？", "oz": ["我同意——很讚。", "我覺得還不錯。", "我很高興你喜歡。"], "scriptZh": ["你覺得那家餐廳的東西好吃嗎？"]}, "15": {"zh": "抱歉，羅伯特現在不在辦公室。您要留言嗎？", "oz": ["我晚點再打。", "嗨，羅伯特。你好嗎？", "你是做什麼工作的？"], "scriptZh": ["抱歉，羅伯特現在不在辦公室。您要留言嗎？"]}, "16": {"zh": "男子最有可能是誰？", "oz": ["客人。", "服務生。", "農夫。"], "scriptZh": ["男：小姐午安。想聽我介紹一下本店的特餐嗎？", "女：謝謝不必了。我已經想好要點什麼了：我要雞肉沙拉，謝謝。", "男：沒問題。想喝點什麼嗎？", "女：給我柳橙汁和水好嗎？", "男：馬上來。", "問：男子最有可能是誰？"]}, "17": {"zh": "女子接下來最有可能怎麼做？", "oz": ["叫計程車。", "散步。", "搭公車。"], "scriptZh": ["女：不好意思。你知道國立博物館要怎麼走嗎？", "男：知道，但離這裡蠻遠的。用走的大概要一小時。", "女：喔……那麼怎樣才能快點到？", "男：妳可以在馬路對面的那個車站搭 5A 公車。", "女：好的，就這麼辦。謝謝幫忙。", "男：不客氣。", "問：女子接下來最有可能怎麼做？"]}, "18": {"zh": "男子決定怎麼做？", "oz": ["等候較大的尺寸。", "選別款。", "試穿較小的尺寸。"], "scriptZh": ["男：嗨。我很喜歡這件 T 恤，但找不到我的尺寸。你們有中號嗎？", "女：這款目前只剩小號，不過下禮拜會有其他尺寸進來。", "男：我不想等那麼久。我就看看其他款選一件好了。", "女：很抱歉，先生。", "問：男子決定怎麼做？"]}, "19": {"zh": "關於男子我們得知什麼？", "oz": ["他計劃獨自旅行。", "他希望住一個禮拜。", "他想要含早餐。"], "scriptZh": ["女：晚安您好，這裡是常春藤飯店。您需要幫忙嗎？", "男：嗨。我想訂一間七月十六號的房間，住一晚。", "女：請問幾位入住？", "男：只有我。", "女：我們當晚有單人房。您想附早餐嗎？", "男：不用，只要房間就好，謝謝。", "問：關於男子我們得知什麼？"]}, "20": {"zh": "女子在哪裡？", "oz": ["在牙醫診所。", "在醫生診間。", "在餐廳。"], "scriptZh": ["男：怎麼了，哈靈頓女士？", "女：我的胃持續痛了好幾天。", "男：妳最近有吃不常吃的食物嗎？", "女：沒有，我都吃老樣子。", "男：好。請到那邊躺下，我來檢查一下。", "問：女子在哪裡？"]}, "21": {"zh": "說話者主要在討論什麼？", "oz": ["怎麼去圖書館。", "去哪裡做專題。", "找誰來加入小組。"], "scriptZh": ["女：這次的地理科專題報告好像挺難的。有很多活兒要幹。", "男：那我們應該立刻就開始做。要到我家來嗎？", "女：你家離我家蠻遠的。去咖啡館好了。", "男：咖啡館都很吵。要不要去圖書館？四樓有幾個房間可以用。", "女：就去那裡好了。", "問：說話者主要在討論什麼？"]}, "22": {"zh": "男子為何要幫助女子？", "oz": ["她找不到她的公寓。", "她弄丟家門鑰匙。", "她提著很重的行李。"], "scriptZh": ["男：這些行李看起來很重。要我幫妳拿嗎？", "女：真有紳士風度！感恩，你是大好人。", "男：別客氣。要拿去妳的公寓嗎？", "女：對。在這棟樓的二樓。", "男：好，我幫妳拿到門口。", "問：男子為何要幫助女子？"]}, "23": {"zh": "女子為什麼要結清帳戶？", "oz": ["她想試試別家銀行。", "她得到糟糕的服務。", "她要去別的國家。"], "scriptZh": ["女：嗨。我想結清我的帳戶，謝謝。", "男：可以請問原因嗎？我們願意匹配其他銀行想提供您的任何服務。", "女：你誤會了。我要和老公搬去國外，所以我不再需要這個帳戶了。", "男：了解。有一些表格需要您簽名。", "問：女子為什麼要結清帳戶？"]}, "24": {"zh": "男子建議怎麼做？", "oz": ["到網路上找資訊。", "再次查看天氣預報。", "在山裡面野餐。"], "scriptZh": ["男：我們這個週末要幹嘛？", "女：要不要去健行或野餐？", "男：抱歉要讓妳失望了，氣象預報說會下雨。", "女：哦……那就得做室內的活動了。", "男：要不要上網找些點子？", "女：就這麼辦。", "問：男子建議怎麼做？"]}, "25": {"zh": "男子在哪裡？", "oz": ["在飛機上。", "在機場。", "在旅行社裡。"], "scriptZh": ["女：早安，先生。請問您的目的地是哪裡？", "男：我要去巴黎。", "女：麻煩讓我看一下護照？", "男：好的。在這裡。", "女：您要托運幾件行李？", "男：我要托運一件行李箱。", "問：男子在哪裡？"]}, "26": {"zh": "最近哪個動物剛出生？", "scriptZh": ["第 26 題，請看這三張圖片。", "請聽一則新聞報導。最近哪個動物剛出生？", "市立動物園當下的人氣爆表啦，理由非常明顯。動物園裡年紀最大的大象艾莉剛過了她的五十歲生日。此外，大貓熊寶拉剛生下一隻可愛的貓熊仔。寶拉恭喜妳！還有，無尾熊凱莉在澳洲待了三年後，已經回來動物園了。"]}, "27": {"zh": "凱文週六晚上要做什麼？", "scriptZh": ["第 27 題，請看這三張圖片。", "麗莎留了一則語音訊息給凱文。凱文週六晚上要做什麼？", "嗨，我是麗莎。我想提醒你週六早上去健行時要多帶點水。我不想你在週六晚上跟我爸媽吃飯時看起來累累的。你不用擔心的是：晚飯是我爸請客！另外，星期天你想看哪部電影跟我說一下喔。掰！"]}, "28": {"zh": "她想做什麼？", "scriptZh": ["第 28 題，請看這三張圖片。", "一名女子在談論她想做的工作。她想做什麼？", "我在學校的時候，老師告訴我她發現我很喜歡幫助和照顧其他學生。現在我要選擇職業，我想要將其付諸實行。我很敬佩加入警察隊伍的人，但我做不了那麼危險的事。我想對我來說最好的選擇，就是幫助受傷或生病的人。"]}, "29": {"zh": "他接下來打算做什麼？", "scriptZh": ["第 29 題，請看這三張圖片。", "一名男子在談論某飯店。他接下來打算做什麼？", "我住的這間飯店真不錯。在裡面可以做很多好的活動。今天早上我去很安靜的溫水泳池游泳。現在我要去健身房再多做點運動，這樣就會肚子餓，剛好趕上晚餐。明早我應該會去遊戲室玩他幾個小時。"]}, "30": {"zh": "早上會舉行哪個活動？", "scriptZh": ["第 30 題，請看這三張圖片。", "請聽一名男子說話。早上會舉行哪個活動？", "各位同學，明天事情很多。記得明天是運動會，所以要帶運動服來學校。運動會是早上九點。接下來中午有園遊會。最後是下午四點，戲劇社會表演話劇。希望每個人都很期待！"]}}}, "G1": {"passages": {"p11": "大家都愛吃冰淇淋，尤其在義大利。深夜來點冰淇淋是他們那裡的重要文化。然而在 2024 年，米蘭市議會企圖阻止商店在午夜過後在室外供應冰淇淋。他們說這會鼓勵人們在街上製造過多噪音。他們希望這個計畫能讓米蘭市民享有更安寧的市區環境。不過許多人並不買帳，抱怨說市議會打算破壞偉大的義大利傳統。市議會被迫退讓。所以別擔心：當你去義大利時，仍可以在你想要的任何時候吃到冰淇淋！", "p15": "現在大多數國家的大多數人都使用公制系統，也就是用公分、公尺和公里來測量東西。然而你可能會注意到電視螢幕的廣告還在用吋這個英制系統單位。例如你家的電視可能是四十吋、五十五吋，甚至六十五吋等等。那麼為何電視這類的貨品會如此測量？主要原因是最早的電視機很多是在美國和英國製造的，而這兩個國家使用英制系統。當電視開始在海外製造及販售時，繼續用英寸來描述更為簡單明瞭。因此英寸成為業界標準。", "p19": "麥爾坎：猜猜看我買了什麼，凱特琳。\n凱特琳：新的 ZFone 12。\n麥爾坎：什麼？妳怎麼知道我想買？\n凱特琳：你已經講了好幾個禮拜了。現在你終於買到了，希望你有爽到。\n麥爾坎：喔，很爽。我最喜歡它的相機。下個月我去澳洲度假時就可以拍許多美照。我包管妳也會想要買一支。\n凱特琳：事實上我在等下一代出來。聽說 ZFone 13 會使用更先進的科技。\n麥爾坎：酷。也許我也該等一等的！", "p22": "塞赫麥特是古埃及的一位女神。她主管兩種差異很大的事物：戰爭和治療。她常被畫成拿著一根長棍，頭則是母獅子的頭，藉此凸顯她的強大。她頭頂上有日盤，上面會突出一條或兩條蛇。這個日盤是塞赫麥特與她的父親 — 太陽神拉 — 的連結。拉派塞赫麥特去懲罰他的敵人。在某著名的故事裡，她差點消滅掉全人類。然而，她被騙喝下大量她以為是血的紅啤酒，結果醉到無法完成使命。因此古埃及慶祝塞赫麥特的節日中就包含痛飲、舞蹈和音樂等，以紀念這件事。如今世界各地的博物館裡都有塞赫麥特的雕像，意味她在古埃及時代是一位非常重要的女神。", "p25": "寄信人：portia.allsopp@maximini-advertising.com\n收信人：all-managers@maximini-advertising.com\n主旨：星期二的會議\n\n大家好，提醒各位下週二要開會。各部門經理都受邀參加，目的是協調大家應對我們最新客戶的規畫。所有會議皆於 301 室舉行。請見以下詳情：\n艾倫・瓊斯：上午十點至十一點\n克萊兒・布朗：上午十一點至十二點\n潔瑪・史密斯：下午兩點至三點\n泰迪・透納：下午三點至四點\n請務必準時出席並帶好重要資料。預先感謝。\n波西亞・奧索普\n業務總監\n馬克斯米尼廣告公司\n\n【重要通知】\n請注意，位於洗手間對面的 301 會議室將於今天七月三十日星期二的下午兩點至三點關閉，進行一小時的清潔工作。我們建議計劃在此時段開會的人使用 302 會議室，就在洗手間隔壁，茶水間的對面。我們對此可能造成的不便深表歉意，並感謝您的耐心。\n— 清潔組\n— 馬克斯米尼廣告公司", "p28": "緊急狀況是指事態嚴重或危險，需要迅速應對的突發事件，如意外或犯罪等等。當我們看到或遇到緊急情況時，應該撥打緊急電話號碼。在臺灣，這個號碼是 110 或 119，在美國則是 911。不過英國才是世界上第一個出現緊急號碼的地區，時間是 1937 年六月。在一場造成五人喪生的房屋火災發生時，一位鄰居很難聯繫到消防隊。英國選了 999 這個號碼，因為它好記而且可以很快撥號。起初只有倫敦某一地區才能撥打，但此系統在接下來的十年中推廣到整個首都和其他大城。不過直到 1976 年，這個號碼才遍及英國每個角落。現在在英國，每週都有超過五十萬通 999 電話。"}, "items": {"1": {"zh": "伊芙很難決定要選哪一件洋裝參加派對。", "oz": ["重複", "跟隨", "僱用", "選擇"]}, "2": {"zh": "美國南部地區比北部熱。", "oz": ["優點", "地區", "範圍", "四分之一"]}, "3": {"zh": "露西覺得化妝不自然，所以她不化妝。", "oz": ["自然的", "立刻的", "最近的", "風大的"]}, "4": {"zh": "審判結束時，法官判定該男子竊取金錢罪名成立。", "oz": ["肥皂", "贏家", "審判", "選擇"]}, "5": {"zh": "湯尼說只要弗芮達夠小心，就可以開他的車。", "oz": ["事先", "意外地", "斷斷續續", "只要"]}, "6": {"zh": "海倫看她的機票，以確認何時必須登機。", "oz": ["賺", "借入", "上（船、火車、飛機等）", "啟發"]}, "7": {"zh": "喬許認為這部電影一點都不好看，所以他討厭這部電影。", "oz": ["在控制中", "一點都不好", "無疑", "偶爾"]}, "8": {"zh": "泰芮知道她需要找出問題的根源才能解決它。", "oz": ["甜瓜", "籃子", "秘書", "根源"]}, "9": {"zh": "葛蘿莉亞睡過頭；因此她錯過了公車，上學遲到。", "oz": ["總共", "然而", "因此", "也不"]}, "10": {"zh": "這筆錢用來幫助沒有足夠食物的人。", "oz": ["適合", "點頭", "幫助", "（用別針）固定住"]}, "11": {"zh": "", "oz": ["那個", "那個", "那個人", "在那裡"]}, "12": {"zh": "", "oz": ["覆蓋", "對⋯⋯揮（手）", "供應", "提高"]}, "13": {"zh": "", "oz": ["比較級形容詞", "最高級形容詞", "表相反程度的比較級形容詞", "表相反程度的最高級形容詞"]}, "14": {"zh": "", "oz": ["希望新口味可以全天供應", "抱怨說市議會打算破壞偉大的義大利傳統", "要求冰淇淋店老闆提早打烊", "告訴遊客將垃圾丟入垃圾桶內"]}, "15": {"zh": "", "oz": ["被動式", "進行式", "現在完成式", "現在完成被動式"]}, "16": {"zh": "", "oz": ["但英制系統的想法從哪裡來？", "那麼哪種尺寸的電視適合你的客廳呢？", "但該國第一臺電視機是何時推出的呢？", "那麼為何電視這類的貨品會如此測量？"]}, "17": {"zh": "", "oz": ["缺席的", "主要的", "當地的", "之前的"]}, "18": {"zh": "", "oz": ["原形動詞", "過去分詞", "現在分詞", "介詞 + 動名詞"]}, "19": {"zh": "凱特琳何以知道麥爾坎買了什麼？", "oz": ["她和他一起去購物。", "他很常談論此事。", "另一個朋友有跟她說。", "他去網上貼文說過了。"]}, "20": {"zh": "麥爾坎最喜歡他新手機的哪一點？", "oz": ["社群媒體功能", "旅行規劃功能", "能拍出好照片", "優秀的世界地圖功能"]}, "21": {"zh": "為什麼凱特琳不會買和麥爾坎同一款的手機？", "oz": ["她要用麥爾坎的手機。", "她錢不夠。", "她已經有一支很好的手機了。", "她要等更好的款式。"]}, "22": {"zh": "哪張圖最有可能是塞赫麥特？", "oz": ["", "", "", ""]}, "23": {"zh": "我們從本文得知塞赫麥特什麼事？", "oz": ["她是音樂和舞蹈女神。", "她與戰爭和治療相關。", "古埃及人認為她不重要。", "她不知道她父母是誰。"]}, "24": {"zh": "本文為何提及紅啤酒？", "oz": ["塞赫麥特試圖阻止販賣紅啤酒。", "塞赫麥特是酒之女神。", "塞赫麥特被騙喝了很多紅啤酒。", "塞赫麥特常出現在埃及啤酒瓶上。"]}, "25": {"zh": "電子郵件的目的是什麼？", "oz": ["改變例會日期。", "邀請新員工參加會議。", "提醒經理們會議時間。", "取消計劃好的會議。"]}, "26": {"zh": "誰的會議需要換到另一間會議室？", "oz": ["艾倫・瓊斯", "克萊兒・布朗", "潔瑪・史密斯", "泰迪・透納"]}, "27": {"zh": "302 會議室在哪裡？", "oz": ["", "", "", ""]}, "28": {"zh": "哪一項最適合作為本文標題？", "oz": ["《臺灣緊急號碼研究》", "《在緊急情況下撥打 911 的主要原因》", "《世界上第一個緊急電話號碼》", "《世界上最常見的緊急情況》"]}, "29": {"zh": "本文並未包含什麼資訊？", "oz": ["美國的緊急號碼是什麼", "為什麼選擇 999 作英國的號碼", "英國何處首次採用 999 號碼", "第一通緊急電話內容是關於什麼"]}, "30": {"zh": "根據本文，1970 年代發生什麼事？", "oz": ["臺灣導入緊急號碼。", "英國一場房屋火災中有五人喪生。", "英國各地的人都可以撥打 999。", "倫敦導入一個緊急號碼。"]}}}, "G2": {"passages": {"p11": "2024 年五月，在新加坡航空公司從倫敦飛新加坡的某班機上，旅客經歷了一次恐怖的事件。起飛後大約十小時左右，飛機的高度突然在不到五秒鐘之內急墜超過五十公尺。這意味所有沒綁安全帶的人都被拋到空中。許多人的頭撞到天花板，造成頭部和頸部受傷。一名七十三歲的英國男子不幸心臟病發死亡。飛機突然下墜的原因是所謂的「極端亂流」。也就是空中發生強烈而突發的氣流擾動。儘管這聽起來很恐怖，但請記住這類意外是相當罕見的。搭飛機仍是最安全的旅行方式之一。", "p15": "臺灣大多數老舊公寓的外觀常顯得相當灰暗而單調。高雄苓雅區的衛武營街頭彩繪藝術村可不是這樣。這裡的建築物外牆是滿滿的彩色街頭藝術。這一切要歸功於 2016 年高雄苓雅國際街頭藝術節。在藝術節期間，來自世界各地的藝術家齊聚一堂，讓該區的建築看起來更繽紛多彩。現在外牆有各種圖案，從錢幣、書籍到鳥類、魚類等等不一而足。新的街頭藝術不斷增加，因此在高雄這一區總可以看到不同有趣的事物可供欣賞及拍照。", "p19": "www.great-money-advice.com\n如何讓錢可以花更久！\n❶ 制定預算並每週追蹤開銷，以確認符合預算。\n❷ 健身不必去健身房 —— 去公園運動不用錢。\n❸ 想想是否需要訂那麼多家影視串流服務 —— 一家應該就夠了。\n❹ 不要每週都去同一家超市 —— 比較不同超市的價格，選擇最便宜的商品。\n❺ 事先想好要做什麼菜，就可以精準購買食材。\n❻ 可以走路或搭公車、火車到的地方，就不要開車浪費油錢。", "p22": "【黛博拉精緻甜點 菜單】\n慶祝蛋糕：最上面鋪了水果的草莓奶油蛋糕（新臺幣八百元）\n幸福蛋糕：多層水果與堅果蛋糕（新臺幣一千元）\n派對蛋糕：最上面鋪了胡蘿蔔糖霜的胡蘿蔔蛋糕（新臺幣一千兩百元）\n歡樂蛋糕：鋪上鮮奶油和黑巧克力的巧克力蛋糕（新臺幣一千四百元）\n每個蛋糕運費新臺幣一百元。如訂購五個或以上蛋糕免運！\n\n【顧客評論】\n這家蛋糕我已經訂好幾次了，品質和服務一向都很優良。但這次他們把蛋糕送錯了。我訂的是我們家最愛的慶祝蛋糕，但送來的卻是派對蛋糕。蛋糕是很好吃，事實上也比較貴，但我和家人還是很失望沒能吃到我們想吃的蛋糕。我建議店內員工在出貨前能更仔細地查核訂單。—— 布萊德・詹寧斯", "p25": "在世界許多地方，溫暖的夏夜裡常可以聽到蟋蟀的聲音。這種昆蟲有著大眼睛、長形的身體、強壯的腿肌和兩對翅膀。發出聲音的正是這些翅膀。蟋蟀將前翅前後移動，讓翅膀互相摩擦，發出所謂「唧唧」的聲音。只有公蟋蟀會發出聲音，主要目的是吸引母蟋蟀。不過也可能是用此聲音來警告其他蟋蟀有危險。不同種的蟋蟀會發出不同類型的聲音，但品種不是唯一影響聲音的因素。溫度也會影響牠們的聲音。天氣較熱時，蟋蟀會發出更快、更高亢的聲音；天氣較冷時，則會發出較慢而低沉的聲音。我們甚至可以透過計算蟋蟀的聲音來大致估算溫度。把蟋蟀在十五秒內的鳴叫次數加上四十，可以得出華氏的度數。", "p28": "當英國女王伊莉莎白二世於 2022 年逝世時，她的兒子查爾斯成為國王，被稱為查理三世。這當然代表在他之前有過兩個查理王。第一個是查理一世，在位期間從 1625 年到 1649 年。他堅信天賦君權，在當時造成與政府間的許多衝突，並引發了內戰，也就是同一國家裡兩個群體間的衝突。查理一世於 1649 年被殺後，一直到 1660 年，英格蘭都沒有國王或女王。1660 年他的兒子繼位成為查理二世。他在位時國內發生宗教衝突以及 1666 年倫敦大火等重大事件。然而總的來說，這段時期與內戰時期相比要平靜得多。查理二世於 1685 年逝世。大約三百多年之後，才出現另一個查理王。"}, "items": {"1": {"zh": "客人請服務生再拿一張餐巾紙給她擦手。", "oz": ["圖案", "地毯", "餐巾（紙）", "螢幕"]}, "2": {"zh": "羅傑打電話給提姆確認會議會在七月十日舉行。", "oz": ["包含", "確認", "認為", "繼續"]}, "3": {"zh": "這位母親叫她兒子守規矩，不要在店裡惹麻煩。", "oz": ["暈倒", "守規矩", "拆毀", "落後"]}, "4": {"zh": "成功的要素之一就是勤奮。", "oz": ["要素", "時刻", "文件", "公寓"]}, "5": {"zh": "這間飯店位於中心地帶，附近有許多店家和餐廳。", "oz": ["重的", "中心的", "快速的", "痛苦的"]}, "6": {"zh": "當你把臺北和臺東做比較時，你會發現臺東物價便宜得多。", "oz": ["收到", "安排", "運動", "比較"]}, "7": {"zh": "芮妮正在小憩，所以阿諾不想在她睡覺時吵她。", "oz": ["打擾", "丟", "欺騙", "咳嗽"]}, "8": {"zh": "艾麗絲說她可能會去海邊，但她還不確定。", "oz": ["僅僅", "仔細地", "大聲地", "很可能"]}, "9": {"zh": "艾琳認為自己沒有勇氣從飛機上跳下來。", "oz": ["拼字", "勇氣", "家庭作業", "文化"]}, "10": {"zh": "勞爾上週辭職，現在在找新工作。", "oz": ["遮住", "包裝", "尋找", "阻擋"]}, "11": {"zh": "", "oz": ["透過", "大約", "沿著", "一旦⋯⋯"]}, "12": {"zh": "", "oz": ["原形動詞", "過去式動詞", "過去分詞", "現在分詞"]}, "13": {"zh": "", "oz": ["但幸好沒有乘客死亡", "並抱怨所提供的餐點", "但沒人知道墜機原因", "造成頭部和頸部受傷"]}, "14": {"zh": "", "oz": ["儘管", "在⋯⋯之前", "直到", "然而"]}, "15": {"zh": "", "oz": ["有許多造訪該城此區的理由。", "在此區，公寓房價高於平均。", "這裡的建築物外牆是滿滿的彩色街頭藝術。", "從車站到該區要花一小時。"]}, "16": {"zh": "", "oz": ["在⋯⋯旁邊", "歸功於⋯⋯", "作為⋯⋯的替代", "除了⋯⋯外"]}, "17": {"zh": "", "oz": ["在⋯⋯期間", "包括", "沒有", "在⋯⋯旁邊"]}, "18": {"zh": "", "oz": ["飛", "賣", "瞄準", "增加"]}, "19": {"zh": "誰最有可能對此網站感興趣？", "oz": ["想創業的人", "想買便宜生日禮物的人", "想向銀行借錢的人", "想在日常生活中省錢的人"]}, "20": {"zh": "網站上沒有提到什麼？", "oz": ["運動", "休閒時間", "外食", "交通"]}, "21": {"zh": "網站建議大家如何在超市省錢？", "oz": ["線上訂購", "在不同店家購物", "每週只去一次", "深夜購物"]}, "22": {"zh": "關於黛博拉精緻甜點，何者正確？", "oz": ["不收取任何蛋糕運費。", "所有蛋糕都超過新臺幣一千元。", "蛋糕的名稱並未告知有何種餡料。", "所有甜點都含有不同種類的水果。"]}, "23": {"zh": "詹寧斯先生收到哪一個蛋糕？", "oz": ["", "", "", ""]}, "24": {"zh": "關於詹寧斯先生，我們得知什麼？", "oz": ["他已婚有兩個小孩。", "他之前有買過那家店的蛋糕。", "他在慶祝一個重要的生日。", "他再也不去那家店買東西了。"]}, "25": {"zh": "蟋蟀是用身體哪個部分發出聲音？", "oz": ["", "", "", ""]}, "26": {"zh": "關於蟋蟀，何者不是正確的？", "oz": ["牠們只有一對翅膀。", "牠們用唧唧聲來吸引母蟋蟀。", "天冷時比較聽不清楚牠們的叫聲。", "牠們有非常強壯的腿。"]}, "27": {"zh": "根據本文，你為什麼會去數蟋蟀的唧唧聲？", "oz": ["為了要知道蟋蟀是公的還是母的", "為了知道是否很快要下雨", "為了找出蟋蟀有多遠", "為了計算天氣有多熱"]}, "28": {"zh": "本文主要目的是什麼？", "oz": ["表達對伊莉莎白二世女王逝世的悲傷", "來看看一些同名的國王", "研究查理一世被殺的方式與理由", "了解查理三世可能要處理的問題"]}, "29": {"zh": "查理二世何時成為國王？", "oz": ["在他父親當國王約一個世紀後", "在他父親被殺後當即上位", "在他父親逝世約十年後", "在他父親逝世三百年後"]}, "30": {"zh": "為何本文提及倫敦大火？", "oz": ["它發生於沒有國王的時期。", "它造成英格蘭的宗教衝突。", "它直接導致查理二世的死亡。", "它是查理二世在位時的重大事件。"]}}}, "G3": {"passages": {"p11": "有一個蠻奇怪的英文諺語：once in a blue moon（藍月時節發生一次）。如果某件事發生在藍月，表示它很罕見。但到底什麼是藍月？這個說法其實與月亮的顏色無關。即使在藍月時節，月亮仍然是黃色的。它倒是要看一年內有多少次滿月而定。所謂滿月，就是月亮在肉眼看起來是完整的圓形，通常大約每個月出現一次。這表示一年通常會有十二次滿月。然而大約每隔兩到三年，一年會出現十三次滿月。這第十三次滿月就被稱為藍月。", "p15": "很多人喜歡巧克力、冰淇淋和其他美味的甜點。當然，這些甜點嚐起來很美味，但它們對你的健康不好。其原因在於它們含有大量的糖。過多的糖對你的身體有害。首先，它會讓你的體重增加，這不是好事。其次，它會引發嚴重的健康問題，包括心臟疾病。它甚至可能增加你罹癌的風險。你該如何停止吃太多糖？查看你所購買食品的外包裝。例如汽水就含有大量的糖。不要購買含有大量糖分的食品。如果你少攝取點糖，你的身體會感謝你的。", "p19": "【黃金時刻飯店，堪薩斯城　招聘中】\n行李員：搬運房客行李；送東西至客房；處理問路諮詢（美金十二元／小時）\n清潔員：打掃客房；補日用品；報告房間狀況（美金十四元／小時）\n接待員：辦理房客入住及退房事宜；處理訂房；處理客服提問（美金十六元／小時）\n廚師：為房客準備餐點；維持廚房整潔；為房客規劃菜單（美金十八元／小時）\n\n【電子郵件】主旨：黃金時刻飯店職位\n親愛的阮小姐，\n感謝您上週來飯店面試。我對您的經驗印象深刻，想邀請您再過來進行第二次面試。您將有機會見到我們的資深接待員，如果您錄取該職位，他將會是您的主管。面試將於八月八日週四下午三點進行。如果您無法在此時間參加面試，請盡快告知我們。請攜帶您上次面試所帶的履歷及推薦信。\n謝謝。\n此致，\n杰德・普里查德\n黃金時刻飯店\n堪薩斯城", "p22": "失智症是影響老年人的一種疾病。他們會忘東忘西，而且常搞不清楚事情。這種疾病無法治療，因此科學家們一直在尋找讓失智症患者生活更輕鬆、更快樂的方法。方法之一是給他們一隻機器狗。在許多方面，這些狗看起來和行為上都像真正的寵物：它們會吠叫、有會跳動的「心臟」，並且會對撫摸有反應。但它們不需要出去散步或吃東西，因此很適合那些無法照顧活體寵物的人。機器狗不一定適合每一個失智症患者。有些人可能會覺得這是百分百的真狗，因而疑惑為什麼它的行為不像他們以前養的寵物。然而對其他人來說，機器狗可以在他們生活艱難的時候成為慰藉的一種來源。", "p25": "【艾爾比美式餐廳　本週末開幕！】\n如果你喜歡美式餐點，那你這個週末一定要來艾爾比美式餐廳！這間位於市中心緬因街的新餐廳供應可口的美式料理。從熱狗、披薩到早餐鬆餅，菜單上所有的東西都好吃！不過還是要留點胃給艾爾比漢堡——這是我們的招牌餐點，肯定你會喜歡。艾爾比美式餐廳週六、日的營業時間為早上八點到晚上十點，週一到週五為早上九點到晚上九點。如果你在開幕那個週末帶這張廣告來餐廳，就送你一杯免費的草莓或巧克力奶昔！但要來要快喔——一定會有一堆飢渴的顧客在大排長龍！", "p28": "在新冠肺炎期間，人們被鼓勵保持社交距離。這意味我們必須盡可能離他人遠一點，以降低病毒的傳播。例如我們被告知要在商店和餐廳裡與他人保持一兩公尺的距離。現在《科學進展》期刊裡的某研究顯示，蜜蜂也會保持社交距離。當蜂巢面臨病毒威脅時，蜜蜂會改變牠們的行為。較年輕的蜜蜂被認為更重要，會留在蜂巢中心附近，而較年長的蜜蜂則留在外圍。蜜蜂們已經漸漸學會拉大群體間的距離來減緩病毒傳播。感染病毒的蜜蜂比較少加入「蜂舞」以避免傳播病毒。牠們也會更頻繁地相互清潔。這可被視為類似人類在新冠期間更頻繁洗手的行為。這個事實也許對養蜂人的養蜂工作以及確保蜂巢的衛生有所助益。"}, "items": {"1": {"zh": "詹姆士似乎生氣了，但沒人知道他為什麼看起來那麼生氣。", "oz": ["辯論", "接受", "發明", "似乎"]}, "2": {"zh": "提娜搬到這個新城市後，她覺得很寂寞因為她一個人也不認識。", "oz": ["寂寞的", "雙倍的", "規律的", "暴風雨的"]}, "3": {"zh": "露易絲想要買這臺車，但價錢對她來說太高了。", "oz": ["裁判", "價格", "風格", "腳踝"]}, "4": {"zh": "這名老人虛弱到連手臂都舉不起來。", "oz": ["單獨地", "請", "甚至", "其他"]}, "5": {"zh": "你騎機車時，需要戴安全帽保護自己。", "oz": ["操作", "保護", "方向", "假期"]}, "6": {"zh": "因為大雨，棒球比賽取消。", "oz": ["取消", "想出", "聽說", "嘲笑"]}, "7": {"zh": "這家人常聚在客廳看電視。", "oz": ["相配", "使困惑", "處理", "聚集"]}, "8": {"zh": "為了減肥，傑森決定吃水果代替洋芋片等零食。", "oz": ["藉由", "取代", "需要", "唯恐"]}, "9": {"zh": "瓊安想提升英文程度，但她太懶不想好好用功。", "oz": ["高度", "程度", "手套", "地板"]}, "10": {"zh": "你點擊網路連結時要當心。", "oz": ["點擊", "浪費", "清掃", "允許"]}, "11": {"oz": ["不得不……", "與……無關", "不知道……", "對……感興趣"]}, "12": {"oz": ["表「有」的單數形間接問句", "表「有」的單數形疑問句", "表「有」的複數形間接問句", "表「有」的複數形疑問句"]}, "13": {"oz": ["看來好像", "吼叫", "僱用", "收費"]}, "14": {"oz": ["關於滿月有一些有趣的看法。", "眾所周知，月亮能控制地球的潮汐。", "事實上，藍月在現實中並不是那麼罕見。", "這表示一年通常會有十二次滿月。"]}, "15": {"oz": ["列印", "出席", "嚐起來", "決定"]}, "16": {"oz": ["原形動詞", "現在分詞", "過去式動詞或過去分詞", "不定詞"]}, "17": {"oz": ["像是過多食物", "包括心臟疾病", "還有生病", "首先"]}, "18": {"oz": ["原形動詞", "過去式動詞", "過去分詞", "現在分詞"]}, "19": {"zh": "阮小姐申請哪一項職位？"}, "20": {"zh": "如果阮小姐錄取這份工作，她每小時可以賺多少錢？", "oz": ["十二元", "十四元", "十六元", "十八元"]}, "21": {"zh": "這封電子郵件的目的是什麼？", "oz": ["詢問遺漏的資訊", "邀請阮小姐參加第一次面試", "提供阮小姐一份飯店工作", "請阮小姐參加另一場面試"]}, "22": {"zh": "本文的主要目的是什麼？", "oz": ["討論治療一種可怕疾病的不同方法", "介紹一樣可能會讓失智症患者快樂的東西", "談論機器人如何改變不同產業", "告訴讀者一種正在影響老年人的新疾病"]}, "23": {"zh": "根據本文，機器狗不會做什麼？", "oz": ["舔臉", "發出聲音", "對撫摸做出反應", "模擬心跳"]}, "24": {"zh": "為什麼機器狗可能不適合某種失智症患者？", "oz": ["機器狗可能太貴。", "機器狗可能太大。", "機器狗可能使人困惑。", "機器狗可能會弄髒房子。"]}, "25": {"zh": "艾爾比美式餐廳的招牌菜是哪一項？"}, "26": {"zh": "關於艾爾比美式餐廳哪一項是正確的？", "oz": ["週末營業時間較長。", "位於鎮外。", "一個禮拜公休一天。", "沒有供應早餐。"]}, "27": {"zh": "為什麼會有人把這張廣告帶到餐廳？", "oz": ["為獲得餐飲折扣", "為獲得免費飲料", "為了直接插到隊伍前面", "為幫助他們找到餐廳位置"]}, "28": {"zh": "本文主旨是什麼？", "oz": ["蜜蜂需要更大的蜂巢來維持健康。", "保持社交距離不是非常有效。", "蜜蜂在生病時的行為和人類相似。", "新冠肺炎會影響蜜蜂和其他昆蟲。"]}, "29": {"zh": "當蜂巢遭受病毒感染時，年輕的蜜蜂會怎麼做？", "oz": ["製造較少蜂蜜。", "待在蜂巢外。", "避開較年長的蜜蜂。", "造訪更多的花朵。"]}, "30": {"zh": "當蜜蜂被感染病毒時，會更常做什麼？", "oz": ["在新鮮空氣中到處飛", "幫助維持其他蜜蜂的潔淨", "參與蜂巢裡的舞蹈", "將食物給生病的蜜蜂"]}}}};
 const EXAMS = [ {
   id: 'G1L', kind: 'listen', title: '第 1 回', sub: '聽力測驗', total: 30, time: '約 20 分鐘',
   passages: {},
@@ -620,10 +626,1746 @@ const EXAMS = [ {
       { p: 'p28', q: 'When did Charles II become king?', o: ['Around a century after his father was king', 'As soon as his father was killed', 'About ten years after his father died', 'Three hundred years after his father died'], a: 2 },
       { p: 'p28', q: 'Why is the Great Fire of London mentioned in the article?', o: ['It happened at a time when there was no king.', 'It caused some religious problems in England.', 'It led directly to the death of King Charles II.', 'It was a major event when Charles II was king.'], a: 3 } ] }
   ]
+}, {
+ "id": "G2L",
+ "kind": "listen",
+ "title": "第 2 回",
+ "sub": "聽力測驗",
+ "total": 30,
+ "time": "約 20 分鐘",
+ "passages": {},
+ "sections": [
+  {
+   "name": "第一部分：看圖辨義",
+   "short": "看圖辨義",
+   "prompt": "請看圖片，聽錄音裡的題目和選項，選出正確答案。",
+   "desc": "共 5 題。每題請看試題上的圖片，題目和三個選項只會用聽的，不會印出來。",
+   "items": [
+    {
+     "audio": "M01",
+     "a": 2,
+     "pic": "R2P1",
+     "picLabel": "Picture A",
+     "hideOpts": true,
+     "o": [
+      "In a department store.",
+      "In a school.",
+      "In a hospital."
+     ],
+     "script": [
+      "For Question Number 1, please look at Picture A.",
+      "Where would you most likely see this sign?",
+      "A. In a department store.",
+      "B. In a school.",
+      "C. In a hospital."
+     ],
+     "zh": "你最有可能在哪裡看到這個告示？",
+     "scriptZh": [
+      "第 1 題，請看圖片 A。",
+      "你最有可能在哪裡看到這個告示？",
+      "A. 百貨公司。",
+      "B. 學校。",
+      "C. 醫院。"
+     ],
+     "oz": [
+      "百貨公司。",
+      "學校。",
+      "醫院。"
+     ]
+    },
+    {
+     "audio": "M02",
+     "a": 2,
+     "pic": "R2P2",
+     "picLabel": "Picture B",
+     "hideOpts": true,
+     "o": [
+      "It opens at nine in the morning.",
+      "It is closed every Thursday.",
+      "It is open until nine at night."
+     ],
+     "script": [
+      "For Questions Number 2 and 3, please look at Picture B.",
+      "What is true about the library?",
+      "A. It opens at nine in the morning.",
+      "B. It is closed every Thursday.",
+      "C. It is open until nine at night."
+     ],
+     "zh": "關於圖書館哪一項正確？",
+     "scriptZh": [
+      "第 2 及 3 題，請看圖片 B。",
+      "關於圖書館哪一項正確？",
+      "A. 早上九點開放。",
+      "B. 每週四休館。",
+      "C. 開放到晚上九點。"
+     ],
+     "oz": [
+      "早上九點開放。",
+      "每週四休館。",
+      "開放到晚上九點。"
+     ]
+    },
+    {
+     "audio": "M03",
+     "a": 0,
+     "pic": "R2P2",
+     "picLabel": "Picture B",
+     "hideOpts": true,
+     "o": [
+      "Where to leave books.",
+      "Where to get a library card.",
+      "Where to buy food and drinks."
+     ],
+     "script": [
+      "Please look at Picture B again.",
+      "What information is given on the notice?",
+      "A. Where to leave books.",
+      "B. Where to get a library card.",
+      "C. Where to buy food and drinks."
+     ],
+     "zh": "請再看一次圖片 B。這則公告提供什麼資訊？",
+     "scriptZh": [
+      "請再看一次圖片 B。這則公告提供什麼資訊？",
+      "A. 何處還書。",
+      "B. 何處辦借書證。",
+      "C. 何處買食物跟水。"
+     ],
+     "oz": [
+      "何處還書。",
+      "何處辦借書證。",
+      "何處買食物跟水。"
+     ]
+    },
+    {
+     "audio": "M04",
+     "a": 1,
+     "pic": "R2P3",
+     "picLabel": "Picture C",
+     "hideOpts": true,
+     "o": [
+      "She is preparing some food.",
+      "She is washing the dishes.",
+      "She is enjoying her dinner."
+     ],
+     "script": [
+      "For Questions Number 4 and 5, please look at Picture C.",
+      "What is true about Grace?",
+      "A. She is preparing some food.",
+      "B. She is washing the dishes.",
+      "C. She is enjoying her dinner."
+     ],
+     "zh": "關於葛瑞絲哪一項正確？",
+     "scriptZh": [
+      "第 4 及 5 題，請看圖片 C。",
+      "關於葛瑞絲哪一項正確？",
+      "A. 她在準備吃的。",
+      "B. 她在洗碗。",
+      "C. 她在享用晚餐。"
+     ],
+     "oz": [
+      "她在準備吃的。",
+      "她在洗碗。",
+      "她在享用晚餐。"
+     ]
+    },
+    {
+     "audio": "M05",
+     "a": 1,
+     "pic": "R2P3",
+     "picLabel": "Picture C",
+     "hideOpts": true,
+     "o": [
+      "“The waiter just dropped the soup.”",
+      "“I think it needs a bit more salt.”",
+      "“Thank you for the delicious meal.”"
+     ],
+     "script": [
+      "Please look at Picture C again. What is Ray most likely saying?",
+      "A. “The waiter just dropped the soup.”",
+      "B. “I think it needs a bit more salt.”",
+      "C. “Thank you for the delicious meal.”"
+     ],
+     "zh": "請再看一次圖片 C。雷最有可能說什麼？",
+     "scriptZh": [
+      "請再看一次圖片 C。雷最有可能說什麼？",
+      "A. 「服務生剛剛把湯碗摔在地上了。」",
+      "B. 「我覺得應該再放點鹽。」",
+      "C. 「謝謝妳做了美味的一餐。」"
+     ],
+     "oz": [
+      "「服務生剛剛把湯碗摔在地上了。」",
+      "「我覺得應該再放點鹽。」",
+      "「謝謝妳做了美味的一餐。」"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "第二部分：問答",
+   "short": "問答",
+   "prompt": "聽一句話，選出最適合的回應。",
+   "desc": "共 10 題。每題會聽到一個問句或直述句，請從試題上的三個選項中，選出最適合的回應。",
+   "items": [
+    {
+     "audio": "M06",
+     "a": 2,
+     "o": [
+      "No, I didn’t call you.",
+      "I don’t know William.",
+      "Nice to meet you, Bill."
+     ],
+     "script": [
+      "My name is William. But you can call me Bill."
+     ],
+     "zh": "我是威廉。叫我比爾就好了。",
+     "scriptZh": [
+      "我是威廉。叫我比爾就好了。"
+     ],
+     "oz": [
+      "不，我沒打給你。",
+      "我不認識威廉。",
+      "幸會，比爾。"
+     ]
+    },
+    {
+     "audio": "M07",
+     "a": 0,
+     "o": [
+      "I have a minute or two, yes.",
+      "No, I don’t wear a watch.",
+      "I really don’t want to go for a walk."
+     ],
+     "script": [
+      "Do you have time to talk now?"
+     ],
+     "zh": "你現在有時間講話嗎？",
+     "scriptZh": [
+      "你現在有時間講話嗎？"
+     ],
+     "oz": [
+      "我是有一點時間，請說吧。",
+      "不，我不戴手錶。",
+      "我真的不想散步。"
+     ]
+    },
+    {
+     "audio": "M08",
+     "a": 2,
+     "o": [
+      "I think I’ll have the chicken and rice.",
+      "They serve Chinese and Western meals.",
+      "Not as good as other places I’ve been to."
+     ],
+     "script": [
+      "What do you think of the food at this restaurant?"
+     ],
+     "zh": "你覺得這家餐廳的東西好不好吃？",
+     "scriptZh": [
+      "你覺得這家餐廳的東西好不好吃？"
+     ],
+     "oz": [
+      "我要點雞肉跟米飯。",
+      "他們中式、西式餐都有供應。",
+      "不如我去過的其他地方。"
+     ]
+    },
+    {
+     "audio": "M09",
+     "a": 0,
+     "o": [
+      "On the third floor.",
+      "The office is downtown.",
+      "It starts at 10:30 a.m."
+     ],
+     "script": [
+      "Where will the office meeting be tomorrow?"
+     ],
+     "zh": "明天的公司會議在哪裡開？",
+     "scriptZh": [
+      "明天的公司會議在哪裡開？"
+     ],
+     "oz": [
+      "三樓。",
+      "辦公室在市中心。",
+      "早上十點半開始。"
+     ]
+    },
+    {
+     "audio": "M10",
+     "a": 1,
+     "o": [
+      "I have never met him.",
+      "I believe it’s Mike’s.",
+      "No, I don’t have a car."
+     ],
+     "script": [
+      "Do you know whose car that is?"
+     ],
+     "zh": "你知道那輛車是誰的嗎？",
+     "scriptZh": [
+      "你知道那輛車是誰的嗎？"
+     ],
+     "oz": [
+      "我從沒見過他。",
+      "我覺得是麥克的。",
+      "不，我沒有車。"
+     ]
+    },
+    {
+     "audio": "M11",
+     "a": 0,
+     "o": [
+      "About five years ago.",
+      "I studied math.",
+      "I went to university in Taipei."
+     ],
+     "script": [
+      "When did you graduate from university?"
+     ],
+     "zh": "你什麼時候大學畢業的？",
+     "scriptZh": [
+      "你什麼時候大學畢業的？"
+     ],
+     "oz": [
+      "大概五年前。",
+      "我讀數學。",
+      "我在臺北念大學。"
+     ]
+    },
+    {
+     "audio": "M12",
+     "a": 1,
+     "o": [
+      "Sure, what would you like to ask?",
+      "Did he or she leave a message?",
+      "Sorry I missed you."
+     ],
+     "script": [
+      "Someone called earlier for you while you were out."
+     ],
+     "zh": "你剛剛外出的時候有人打給你。",
+     "scriptZh": [
+      "你剛剛外出的時候有人打給你。"
+     ],
+     "oz": [
+      "沒問題，你想問什麼？",
+      "有留言嗎？",
+      "抱歉我沒看到你。"
+     ]
+    },
+    {
+     "audio": "M13",
+     "a": 2,
+     "o": [
+      "Yes, you should buy it.",
+      "I’ve looked, but I can’t find it anywhere.",
+      "It’s nice of you to say that."
+     ],
+     "script": [
+      "That shirt looks really good on you."
+     ],
+     "zh": "你穿那件襯衫很好看。",
+     "scriptZh": [
+      "你穿那件襯衫很好看。"
+     ],
+     "oz": [
+      "對，你該買。",
+      "我找過了，但哪裡都找不到。",
+      "謝謝你的誇獎。"
+     ]
+    },
+    {
+     "audio": "M14",
+     "a": 0,
+     "o": [
+      "I didn’t get invited.",
+      "The party was last week.",
+      "I don’t know where she went."
+     ],
+     "script": [
+      "Why didn’t you come to Mandy’s party?"
+     ],
+     "zh": "你為什麼沒有來曼蒂的派對？",
+     "scriptZh": [
+      "你為什麼沒有來曼蒂的派對？"
+     ],
+     "oz": [
+      "我沒有受邀。",
+      "派對是上禮拜。",
+      "我不知道她去哪了。"
+     ]
+    },
+    {
+     "audio": "M15",
+     "a": 1,
+     "o": [
+      "Sorry to be late.",
+      "OK, thanks for coming.",
+      "He left about an hour ago."
+     ],
+     "script": [
+      "It’s a bit late; I had better go now."
+     ],
+     "zh": "有點晚了，我該走了。",
+     "scriptZh": [
+      "有點晚了，我該走了。"
+     ],
+     "oz": [
+      "抱歉我遲到了。",
+      "好，謝謝你有過來。",
+      "他大概一小時前走的。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "第三部分：簡短對話",
+   "short": "簡短對話",
+   "prompt": "聽一段對話和一個問題，選出最適合的答案。",
+   "desc": "共 10 題。每題會聽到一段對話和一個問題，請從試題上的三個選項中，選出最適合的答案。",
+   "items": [
+    {
+     "audio": "M16",
+     "a": 0,
+     "o": [
+      "Make a phone call.",
+      "Check the engine.",
+      "Get some gas."
+     ],
+     "script": [
+      "M: Uh-oh... I think something’s wrong with the car.",
+      "W: Yes, there’s smoke coming from the engine!",
+      "M: I’ll pull over here. Can you pass me my cellphone?",
+      "W: Aren’t you going to take a look at the car yourself?",
+      "M: I know nothing about cars! We need a mechanic.",
+      "Q: What will the man most likely do next?"
+     ],
+     "zh": "男子接下來最有可能做什麼？",
+     "scriptZh": [
+      "男：不妙⋯⋯我想車子好像有問題。",
+      "女：可不是，引擎在冒煙了！",
+      "男：我停在這裡。把我的手機拿給我好嗎？",
+      "女：你不自己檢查看看嗎？",
+      "男：我對車子一竅不通！我們需要修車師傅。",
+      "問：男子接下來最有可能做什麼？"
+     ],
+     "oz": [
+      "打電話。",
+      "檢查引擎。",
+      "加油。"
+     ]
+    },
+    {
+     "audio": "M17",
+     "a": 1,
+     "o": [
+      "How long the homework should be.",
+      "When to hand in the homework.",
+      "What topic to write about."
+     ],
+     "script": [
+      "W: Take a look at the instructions on the sheet in front of you. As you can see, the homework should be 500 words long and is due next Monday.",
+      "M: Mrs. Lancaster, it says on the sheet that we should hand it in on Friday.",
+      "W: Oh, that’s a mistake on the sheet. You can give it to me on Monday.",
+      "M: Oh, thank you.",
+      "Q: What does the man want to confirm?"
+     ],
+     "zh": "男子想要確認什麼？",
+     "scriptZh": [
+      "女：看一下你面前那張紙上的說明。你可以看到，作業需要寫五百字長，下禮拜一交。",
+      "男：蘭開斯特老師，上面是寫說禮拜五交。",
+      "女：哦，上面寫錯了。你可以禮拜一交。",
+      "男：哦，謝謝。",
+      "問：男子想要確認什麼？"
+     ],
+     "oz": [
+      "作業要寫多長。",
+      "作業要何時交。",
+      "要寫什麼主題。"
+     ]
+    },
+    {
+     "audio": "M18",
+     "a": 1,
+     "o": [
+      "6:00.",
+      "7:00.",
+      "10:00."
+     ],
+     "script": [
+      "M: Hi, Amber. Are you coming to my birthday party tonight? It starts at six o’clock.",
+      "W: Yes, I am, but I can’t get there till seven.",
+      "M: That’s no problem. I’ve booked the bar until ten o’clock.",
+      "W: Great. I’m looking forward to it. And happy birthday, by the way!",
+      "Q: When will the woman arrive at the party?"
+     ],
+     "zh": "女子何時會到派對？",
+     "scriptZh": [
+      "男：嗨，安柏。妳今晚會來我的生日派對嗎？六點開始。",
+      "女：會呀。但我七點才能到。",
+      "男：沒問題。我吧檯訂到十點。",
+      "女：太棒了。好期待喔。對了，祝你生日快樂！",
+      "問：女子何時會到派對？"
+     ],
+     "oz": [
+      "六點。",
+      "七點。",
+      "十點。"
+     ]
+    },
+    {
+     "audio": "M19",
+     "a": 1,
+     "o": [
+      "At the front.",
+      "In the middle.",
+      "At the back."
+     ],
+     "script": [
+      "W: Can I have three tickets for the next showing of Mission: Impossible, please?",
+      "M: Sure thing. There are three seats together right at the back of the theater.",
+      "W: I don’t like to sit right at the back. Are there any seats in the middle? That provides the best view.",
+      "M: There are three in the middle, but they’re not together.",
+      "Q: Where in the theater does the woman prefer to sit?"
+     ],
+     "zh": "女子比較喜歡坐在電影院的哪裡？",
+     "scriptZh": [
+      "女：我要買三張下一場《不可能的任務》的票。",
+      "男：好的。電影院最後一排有三個連號的位子。",
+      "女：我不喜歡坐最後面。有中段的座位嗎？那裡最適合看電影。",
+      "男：有中間是三個座位，但沒有連號。",
+      "問：女子比較喜歡坐在電影院的哪裡？"
+     ],
+     "oz": [
+      "前排。",
+      "中間。",
+      "後排。"
+     ]
+    },
+    {
+     "audio": "M20",
+     "a": 1,
+     "o": [
+      "A sales meeting.",
+      "A job interview.",
+      "A college class."
+     ],
+     "script": [
+      "M: Why are you leaving your current position?",
+      "W: I’ve worked at that company for ten years, and I’m ready to try something new.",
+      "M: Now, tell me why you want to work for us.",
+      "W: Your company is known for high-quality products, and I’d be proud to sell your goods.",
+      "Q: What is the woman most likely attending?"
+     ],
+     "zh": "女子最有可能參加什麼？",
+     "scriptZh": [
+      "男：妳為什麼離開目前的工作？",
+      "女：我在公司做十年了，想做點別的。",
+      "男：請告訴我妳為何想為本公司工作？",
+      "女：貴公司以優質產品聞名，我推銷你們的產品會很自豪。",
+      "問：女子最有可能參加什麼？"
+     ],
+     "oz": [
+      "銷售會議。",
+      "工作面試。",
+      "大學課程。"
+     ]
+    },
+    {
+     "audio": "M21",
+     "a": 0,
+     "o": [
+      "The weather.",
+      "The woman’s habits.",
+      "The man’s plans next week."
+     ],
+     "script": [
+      "W: It’s so hot! When is this heat wave going to end?",
+      "M: The news said that the temperatures are going to be high until at least the end of next week.",
+      "W: I don’t think I can deal with the heat for that long!",
+      "M: Would you really prefer it to be cold and wet?",
+      "W: Um... no. I guess I just like to complain!",
+      "Q: What are the speakers mainly discussing?"
+     ],
+     "zh": "說話者主要在討論什麼？",
+     "scriptZh": [
+      "女：熱死了！這波熱浪何時才會結束？",
+      "男：新聞說至少到下週末都還是高溫。",
+      "女：熱那麼久我受不了！",
+      "男：妳會比較喜歡寒冷潮溼的天氣嗎？",
+      "女：嗯⋯⋯也沒有。我想我只是愛抱怨吧！",
+      "問：說話者主要在討論什麼？"
+     ],
+     "oz": [
+      "天氣。",
+      "女子的習慣。",
+      "男子下週的計畫。"
+     ]
+    },
+    {
+     "audio": "M22",
+     "a": 1,
+     "o": [
+      "Advice on animal doctors.",
+      "A new type of pet food.",
+      "A way to train her dog."
+     ],
+     "script": [
+      "M: Welcome to Peter’s Pets. How can I help you?",
+      "W: Hello. My dog has been ill recently, and he is not eating his usual food. I wonder if you could recommend a different type—something that is plain and easy to eat.",
+      "M: Of course. I have just the right thing for your pet.",
+      "W: Thank you.",
+      "Q: What is the woman looking for?"
+     ],
+     "zh": "女子在找什麼？",
+     "scriptZh": [
+      "男：歡迎光臨彼得寵物店。需要幫忙嗎？",
+      "女：哈囉。我的狗最近生病，平常的食物都不吃。你可不可以推薦點不同的食物 —— 清淡又好入口的。",
+      "男：當然。我剛好有您的狗狗可以吃的那種。",
+      "女：謝謝。",
+      "問：女子在找什麼？"
+     ],
+     "oz": [
+      "獸醫的建議。",
+      "一種新的寵物食品。",
+      "一種訓練狗狗的方法。"
+     ]
+    },
+    {
+     "audio": "M23",
+     "a": 2,
+     "o": [
+      "Buy another ticket.",
+      "Make a complaint.",
+      "Catch a later train."
+     ],
+     "script": [
+      "W: Excuse me. I have a ticket for the 3:03 train to Freetown, but it’s been canceled.",
+      "M: Yes, it has. I’m sorry about that. The driver fell ill, and there was no one else to drive it.",
+      "W: What can I do?",
+      "M: The next train leaves at 3:41. You can use the same ticket on that service.",
+      "W: OK, thanks for your help.",
+      "Q: What does the man tell the woman to do?"
+     ],
+     "zh": "男子告訴女子要做什麼？",
+     "scriptZh": [
+      "女：不好意思。我有一張三點零三分開往自由城的火車票，但那個車次被取消了。",
+      "男：是的。很抱歉。司機生病了，而且找不到其他人開那班車。",
+      "女：那我該怎麼辦？",
+      "男：下一班火車是三點四十一分開。妳可以用同一張票搭那班車。",
+      "女：好，謝謝你的幫忙。",
+      "問：男子告訴女子要做什麼？"
+     ],
+     "oz": [
+      "買另一張票。",
+      "投訴。",
+      "搭晚一點的火車。"
+     ]
+    },
+    {
+     "audio": "M24",
+     "a": 1,
+     "o": [
+      "The game was boring.",
+      "The woman’s team won.",
+      "The man hates soccer."
+     ],
+     "script": [
+      "M: Did you watch the soccer game last night?",
+      "W: I sure did! I didn’t think we were going to win, but then we scored twice in the last ten minutes!",
+      "M: Yeah, it was an exciting game. My team plays tonight.",
+      "W: I hope that you win, too.",
+      "Q: What do we learn from the conversation?"
+     ],
+     "zh": "從對話中我們得知什麼？",
+     "scriptZh": [
+      "男：妳有看昨晚的足球賽嗎？",
+      "女：當然有！我本來以為我們不會贏，但最後十分鐘居然踢進兩球！",
+      "男：對啊，那場比賽真刺激。我支持的球隊今晚有比賽。",
+      "女：希望你們也贏。",
+      "問：從對話中我們得知什麼？"
+     ],
+     "oz": [
+      "比賽很無聊。",
+      "女子支持的球隊贏了。",
+      "男子討厭足球。"
+     ]
+    },
+    {
+     "audio": "M25",
+     "a": 0,
+     "o": [
+      "Checking out of a hotel.",
+      "Buying a new bed.",
+      "Looking for a new house."
+     ],
+     "script": [
+      "W: Did you have a nice stay with us, sir?",
+      "M: Yes, thank you. The room was big, and the bed was very comfortable. I slept like a baby!",
+      "W: Excellent! It looks like everything has been paid for. Is there anything else I can help you with?",
+      "M: Could you call me a taxi to the airport?",
+      "W: Of course, sir.",
+      "Q: What is the man doing?"
+     ],
+     "zh": "男子在做什麼？",
+     "scriptZh": [
+      "女：先生，您住得還習慣嗎？",
+      "男：很習慣，謝謝。房間很大，床很舒服。我睡得很香。",
+      "女：那太好了！所有費用似乎都已經結清了。您還需要什麼協助嗎？",
+      "男：可以幫我叫計程車到機場嗎？",
+      "女：沒問題，先生。",
+      "問：男子在做什麼？"
+     ],
+     "oz": [
+      "辦理退房手續。",
+      "買新床。",
+      "找新房子。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "第四部分：短文聽解",
+   "short": "短文聽解",
+   "prompt": "請看三張圖片，聽一段短文和問題，選出最適合的圖片。",
+   "desc": "共 5 題。每題試題上有三張圖片，請聽一段短文和一個問題，選出最適合的圖片。",
+   "items": [
+    {
+     "audio": "M26",
+     "a": 2,
+     "optImgs": [
+      "img/g2l/R2Q26A.jpg",
+      "img/g2l/R2Q26B.jpg",
+      "img/g2l/R2Q26C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 26, please look at the three pictures.",
+      "A man is talking to a worker in a library. What did he lose?",
+      "Excuse me. I was in the library earlier this afternoon. I was sitting in that chair over there, making some notes in my notebook. When I left, though, I couldn’t find my water bottle. The last time I saw it, it was in my bag, but it’s no longer there. Has anyone handed in a water bottle?"
+     ],
+     "zh": "男子正在和圖書館員工說話。他遺失了什麼？",
+     "scriptZh": [
+      "第 26 題，請看這三張圖片。",
+      "男子正在和圖書館員工說話。他遺失了什麼？",
+      "不好意思。我今天下午稍早時在圖書館裡。我坐在那邊的椅子，在我的筆記本上做筆記。不過，當我離開時，我就找不到我的水壺了。我最後一次看到它，它還在我包包裡，但它現在不在那兒了。有人有交回水壺嗎？"
+     ]
+    },
+    {
+     "audio": "M27",
+     "a": 0,
+     "optImgs": [
+      "img/g2l/R2Q27A.jpg",
+      "img/g2l/R2Q27B.jpg",
+      "img/g2l/R2Q27C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 27, please look at the three pictures.",
+      "Listen to a phone message. Which room does the woman offer to the listener?",
+      "Hello, I’m calling from the Mountain Hotel. You have booked to stay in a room with a view of the lake tomorrow. However, that room is currently being painted. I would like to offer you a room with a view of the beach. The view is lovely, and you will get to see the sea when you wake up."
+     ],
+     "zh": "請聽一則電話留言。女子提供聽者哪種房間？",
+     "scriptZh": [
+      "第 27 題，請看這三張圖片。",
+      "請聽一則電話留言。女子提供聽者哪種房間？",
+      "哈囉，這裡是山峰飯店。您本來訂了明天的湖景房。但那個房間目前正在粉刷。我想提供您可以看到海灘的房間。景觀相當漂亮，您醒來的時候就可以看到大海。"
+     ]
+    },
+    {
+     "audio": "M28",
+     "a": 1,
+     "optImgs": [
+      "img/g2l/R2Q28A.jpg",
+      "img/g2l/R2Q28B.jpg",
+      "img/g2l/R2Q28C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 28, please look at the three pictures.",
+      "Listen to a PE teacher talking. What will the students do next?",
+      "Well done, children. After running around the track, you should all be warmed up. In fact, I think you might be too warm! It’s very hot today! So, rather than playing soccer as planned, let’s go inside now to play volleyball. I think that is a better idea in this weather."
+     ],
+     "zh": "請聽體育老師的講話。學生接下來要做什麼？",
+     "scriptZh": [
+      "第 28 題，請看這三張圖片。",
+      "請聽體育老師的講話。學生接下來要做什麼？",
+      "表現很好，同學們。你們跑完操場後，應該是熱身完畢了。事實上，我覺得你們可能熱過頭了！今天太熱了！所以等下不要照原計畫踢足球了，我們去室內打排球吧。我覺得這種天氣這樣做比較合理。"
+     ]
+    },
+    {
+     "audio": "M29",
+     "a": 1,
+     "optImgs": [
+      "img/g2l/R2Q29A.jpg",
+      "img/g2l/R2Q29B.jpg",
+      "img/g2l/R2Q29C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 29, please look at the three pictures.",
+      "A woman is talking about some activities in a park. What will she do tomorrow?",
+      "I wish I could go to all of tomorrow’s events in the local park, but I’m too busy. I can’t go to the picnic in the morning or the music festival in the afternoon. But at least I can attend the night time walk through the park. The sky should be clear, so I’ll be able to see the stars."
+     ],
+     "zh": "女子在談論公園裡的活動。她明天會做什麼？",
+     "scriptZh": [
+      "第 29 題，請看這三張圖片。",
+      "女子在談論公園裡的活動。她明天會做什麼？",
+      "我好希望能參加明天社區公園的所有活動喔，但我太忙了，不能去早上的野餐跟下午的音樂節。但至少我能去晚上的公園散步。天上應該不會有雲，所以我應該看得到星星。"
+     ]
+    },
+    {
+     "audio": "M30",
+     "a": 0,
+     "optImgs": [
+      "img/g2l/R2Q30A.jpg",
+      "img/g2l/R2Q30B.jpg",
+      "img/g2l/R2Q30C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 30, please look at the three pictures.",
+      "Listen to a phone message. Who is calling the man?",
+      "Thank you for purchasing our product. Your order has been shipped and is expected to arrive within two days. Our customer service center is available 24 hours a day, 7 days a week, to help you with any questions or concerns you may have."
+     ],
+     "zh": "請聽一則電話留言。誰打電話給男子？",
+     "scriptZh": [
+      "第 30 題，請看這三張圖片。",
+      "請聽一則電話留言。誰打電話給男子？",
+      "感謝您購買我們的商品。您訂的貨品預計兩天內送達。我們的客服中心一週七天、每天二十四小時無休，為您的任何問題或疑慮提供協助。"
+     ]
+    }
+   ]
+  }
+ ]
+}, {
+ "id": "G3L",
+ "kind": "listen",
+ "title": "第 3 回",
+ "sub": "聽力測驗",
+ "total": 30,
+ "time": "約 20 分鐘",
+ "passages": {},
+ "sections": [
+  {
+   "name": "第一部分：看圖辨義",
+   "short": "看圖辨義",
+   "prompt": "請看圖片，聽錄音裡的題目和選項，選出正確答案。",
+   "desc": "共 5 題。每題請看試題上的圖片，題目和三個選項只會用聽的，不會印出來。",
+   "items": [
+    {
+     "audio": "N01",
+     "a": 0,
+     "pic": "R3P1",
+     "picLabel": "Picture A",
+     "hideOpts": true,
+     "o": [
+      "In a supermarket.",
+      "In a bookstore.",
+      "In a flower shop."
+     ],
+     "script": [
+      "For Question Number 1, please look at Picture A.",
+      "Where would you most likely see this sign?",
+      "A. In a supermarket.",
+      "B. In a bookstore.",
+      "C. In a flower shop."
+     ],
+     "zh": "你最有可能在哪裡看到這個告示？",
+     "scriptZh": [
+      "第 1 題，請看圖片 A。",
+      "你最有可能在哪裡看到這個告示？",
+      "A. 超市。",
+      "B. 書店。",
+      "C. 花店。"
+     ],
+     "oz": [
+      "超市。",
+      "書店。",
+      "花店。"
+     ]
+    },
+    {
+     "audio": "N02",
+     "a": 1,
+     "pic": "R3P2",
+     "picLabel": "Picture B",
+     "hideOpts": true,
+     "o": [
+      "You can park here.",
+      "Cars cannot go in.",
+      "Bicycles only."
+     ],
+     "script": [
+      "For Question Number 2, please look at Picture B.",
+      "What is the meaning of the sign?",
+      "A. You can park here.",
+      "B. Cars cannot go in.",
+      "C. Bicycles only."
+     ],
+     "zh": "這個告示是什麼意思？",
+     "scriptZh": [
+      "第 2 題，請看圖片 B。",
+      "這個告示是什麼意思？",
+      "A. 你可以在這裡停車。",
+      "B. 車子不能進入。",
+      "C. 僅限自行車。"
+     ],
+     "oz": [
+      "你可以在這裡停車。",
+      "車子不能進入。",
+      "僅限自行車。"
+     ]
+    },
+    {
+     "audio": "N03",
+     "a": 1,
+     "pic": "R3P3",
+     "picLabel": "Picture C",
+     "hideOpts": true,
+     "o": [
+      "Shopping at the market.",
+      "Having a picnic.",
+      "Going on a diet."
+     ],
+     "script": [
+      "For Question Number 3, please look at Picture C.",
+      "What are they doing?",
+      "A. Shopping at the market.",
+      "B. Having a picnic.",
+      "C. Going on a diet."
+     ],
+     "zh": "他們在做什麼？",
+     "scriptZh": [
+      "第 3 題，請看圖片 C。",
+      "他們在做什麼？",
+      "A. 在市場購物。",
+      "B. 野餐。",
+      "C. 節食。"
+     ],
+     "oz": [
+      "在市場購物。",
+      "野餐。",
+      "節食。"
+     ]
+    },
+    {
+     "audio": "N04",
+     "a": 2,
+     "pic": "R3P4",
+     "picLabel": "Picture D",
+     "hideOpts": true,
+     "o": [
+      "Daisy and Jenna are watching basketball.",
+      "Jenna and Anita are learning how to play baseball.",
+      "Anita and Daisy are playing volleyball."
+     ],
+     "script": [
+      "For Questions Number 4 and 5, please look at Picture D.",
+      "What is happening in the picture?",
+      "A. Daisy and Jenna are watching basketball.",
+      "B. Jenna and Anita are learning how to play baseball.",
+      "C. Anita and Daisy are playing volleyball."
+     ],
+     "zh": "圖片中發生什麼事？",
+     "scriptZh": [
+      "第 4 及 5 題，請看圖片 D。",
+      "圖片中發生什麼事？",
+      "A. 黛西和珍娜在看籃球。",
+      "B. 珍娜和艾妮塔在學打棒球。",
+      "C. 艾妮塔和黛西在打排球。"
+     ],
+     "oz": [
+      "黛西和珍娜在看籃球。",
+      "珍娜和艾妮塔在學打棒球。",
+      "艾妮塔和黛西在打排球。"
+     ]
+    },
+    {
+     "audio": "N05",
+     "a": 2,
+     "pic": "R3P4",
+     "picLabel": "Picture D",
+     "hideOpts": true,
+     "o": [
+      "She is buying a can of Coke.",
+      "She is looking for a glass of water.",
+      "She is drinking a bottle of water."
+     ],
+     "script": [
+      "Please look at Picture D again. What is Jenna doing?",
+      "A. She is buying a can of Coke.",
+      "B. She is looking for a glass of water.",
+      "C. She is drinking a bottle of water."
+     ],
+     "zh": "請再看一次圖片 D。珍娜在做什麼？",
+     "scriptZh": [
+      "請再看一次圖片 D。珍娜在做什麼？",
+      "A. 她在買一罐可口可樂。",
+      "B. 她在找一杯水。",
+      "C. 她在喝一瓶水。"
+     ],
+     "oz": [
+      "她在買一罐可口可樂。",
+      "她在找一杯水。",
+      "她在喝一瓶水。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "第二部分：問答",
+   "short": "問答",
+   "prompt": "聽一句話，選出最適合的回應。",
+   "desc": "共 10 題。每題會聽到一個問句或直述句，請從試題上的三個選項中，選出最適合的回應。",
+   "items": [
+    {
+     "audio": "N06",
+     "a": 1,
+     "o": [
+      "What kind of job did he get?",
+      "I didn’t know that.",
+      "I heard that sound, too."
+     ],
+     "script": [
+      "Did you hear that Gordon got fired from his job?"
+     ],
+     "zh": "你有聽說戈登被炒了嗎？",
+     "scriptZh": [
+      "你有聽說戈登被炒了嗎？"
+     ],
+     "oz": [
+      "他找到什麼工作？",
+      "我不知道這回事。",
+      "我也有聽到那個聲音。"
+     ]
+    },
+    {
+     "audio": "N07",
+     "a": 0,
+     "o": [
+      "Yes, that’s a good idea.",
+      "Don’t worry; I’ll study later.",
+      "I’m very sorry for breaking it."
+     ],
+     "script": [
+      "Why don’t you take a break from studying?"
+     ],
+     "zh": "你讀夠了，休息一下吧？",
+     "scriptZh": [
+      "你讀夠了，休息一下吧？"
+     ],
+     "oz": [
+      "好主意。",
+      "別擔心；我等一下再念書。",
+      "非常抱歉我把它弄壞了。"
+     ]
+    },
+    {
+     "audio": "N08",
+     "a": 2,
+     "o": [
+      "I like this one the best.",
+      "I will go to the lake.",
+      "It’ll take us a long time to get anywhere."
+     ],
+     "script": [
+      "There are so many cars on the road today."
+     ],
+     "zh": "今天路上車好多。",
+     "scriptZh": [
+      "今天路上車好多。"
+     ],
+     "oz": [
+      "我最喜歡這輛車。",
+      "我要去湖邊。",
+      "我們去哪兒都會要很久才到。"
+     ]
+    },
+    {
+     "audio": "N09",
+     "a": 2,
+     "o": [
+      "Where did you leave your bag?",
+      "Let’s get this flavor.",
+      "Sure, help yourself."
+     ],
+     "script": [
+      "Are there any more potato chips left in the bag?"
+     ],
+     "zh": "袋子裡還有洋芋片嗎？",
+     "scriptZh": [
+      "袋子裡還有洋芋片嗎？"
+     ],
+     "oz": [
+      "你把包包放哪裡？",
+      "我們選這個口味。",
+      "當然有，你自己抓。"
+     ]
+    },
+    {
+     "audio": "N10",
+     "a": 0,
+     "o": [
+      "I enjoy going to the gym.",
+      "I want to go to the store now.",
+      "I’ll be free in an hour."
+     ],
+     "script": [
+      "What do you do in your free time?"
+     ],
+     "zh": "你空閒時會做什麼？",
+     "scriptZh": [
+      "你空閒時會做什麼？"
+     ],
+     "oz": [
+      "我喜歡去健身房。",
+      "我現在想去那家店。",
+      "我一小時後有空。"
+     ]
+    },
+    {
+     "audio": "N11",
+     "a": 2,
+     "o": [
+      "Which one should I open?",
+      "It wasn’t me.",
+      "Not at all."
+     ],
+     "script": [
+      "It’s hot. Would you mind if I opened a window?"
+     ],
+     "zh": "好熱。我開個窗好不好？",
+     "scriptZh": [
+      "好熱。我開個窗好不好？"
+     ],
+     "oz": [
+      "我要開哪扇窗？",
+      "不是我。",
+      "沒問題。"
+     ]
+    },
+    {
+     "audio": "N12",
+     "a": 1,
+     "o": [
+      "The game will be on at 8 p.m.",
+      "It was a tie: 5-5.",
+      "I didn’t score any points."
+     ],
+     "script": [
+      "What was the score in last night’s game on TV?"
+     ],
+     "zh": "昨晚電視上那場比賽的比數是多少？",
+     "scriptZh": [
+      "昨晚電視上那場比賽的比數是多少？"
+     ],
+     "oz": [
+      "比賽將在晚上八點舉行。",
+      "打成平手：五比五。",
+      "我沒有得分。"
+     ]
+    },
+    {
+     "audio": "N13",
+     "a": 0,
+     "o": [
+      "I ran all the way.",
+      "It’s not a bad place, really.",
+      "Sorry; I’ll walk a bit more slowly."
+     ],
+     "script": [
+      "How did you get here so fast?"
+     ],
+     "zh": "你怎麼那麼快就到？",
+     "scriptZh": [
+      "你怎麼那麼快就到？"
+     ],
+     "oz": [
+      "我一路用跑的。",
+      "這地方其實還不錯。",
+      "抱歉，我會走慢一點。"
+     ]
+    },
+    {
+     "audio": "N14",
+     "a": 1,
+     "o": [
+      "I’m going to Thailand.",
+      "Thanks, that’s very nice of you.",
+      "OK, I can help you."
+     ],
+     "script": [
+      "Let me help you with your bags."
+     ],
+     "zh": "我幫你拿行李。",
+     "scriptZh": [
+      "我幫你拿行李。"
+     ],
+     "oz": [
+      "我要去泰國。",
+      "謝謝，你真好。",
+      "好，我可以幫你。"
+     ]
+    },
+    {
+     "audio": "N15",
+     "a": 0,
+     "o": [
+      "That seems to happen a lot.",
+      "You can have my seat.",
+      "I forgive you."
+     ],
+     "script": [
+      "I think the bus must be late again."
+     ],
+     "zh": "我覺得公車一定又遲到了。",
+     "scriptZh": [
+      "我覺得公車一定又遲到了。"
+     ],
+     "oz": [
+      "這事好像很常發生。",
+      "你可以坐我的位子。",
+      "我原諒你。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "第三部分：簡短對話",
+   "short": "簡短對話",
+   "prompt": "聽一段對話和一個問題，選出最適合的答案。",
+   "desc": "共 10 題。每題會聽到一段對話和一個問題，請從試題上的三個選項中，選出最適合的答案。",
+   "items": [
+    {
+     "audio": "N16",
+     "a": 2,
+     "o": [
+      "When the package will arrive.",
+      "Where the package will be sent.",
+      "How much the package will cost to send."
+     ],
+     "script": [
+      "M: Morning! I’d like to mail this package to Thailand.",
+      "W: No problem. Let me weigh it for you first... Its weight is 10 kilograms. Would you like to send it standard or express?",
+      "M: What’s the difference in price?",
+      "W: Standard will cost $105; express will cost $210.",
+      "M: I’ll go for standard, please.",
+      "Q: What does the man ask the woman?"
+     ],
+     "zh": "男子問女子什麼？",
+     "scriptZh": [
+      "男：早！這個包裹要寄泰國。",
+      "女：好的。我先秤一下重量⋯⋯重量是十公斤。您想要寄標準郵件還是快遞？",
+      "男：價格差多少？",
+      "女：標準郵件美金一百零五元；快遞美金兩百一十元。",
+      "男：我選標準郵件。",
+      "問：男子問女子什麼？"
+     ],
+     "oz": [
+      "包裹何時寄達。",
+      "包裹要寄到哪裡。",
+      "寄包裹要花多少錢。"
+     ]
+    },
+    {
+     "audio": "N17",
+     "a": 2,
+     "o": [
+      "Get the dentist to contact the man.",
+      "Provide advice for the man on teeth care.",
+      "Give the man another time to see the dentist."
+     ],
+     "script": [
+      "W: Good afternoon. How may I help you?",
+      "M: Hi. My name’s James Wilcox. I am booked to see the dentist on Friday at three o’clock, but I won’t be able to make it.",
+      "W: Thank you for letting us know. Would you like to change it to another time? He’s available next Friday at the same time.",
+      "M: That would be perfect.",
+      "Q: What does the woman offer to do?"
+     ],
+     "zh": "女子做何建議？",
+     "scriptZh": [
+      "女：午安。需要幫忙嗎？",
+      "男：嗨。我是詹姆士・威爾考克斯。我有預約週五三點看牙醫，但我沒法過來。",
+      "女：感謝告知。您想要換其他時間嗎？他下週五同一時段有空。",
+      "男：這樣正好。",
+      "問：女子做何建議？"
+     ],
+     "oz": [
+      "讓牙醫聯絡男子。",
+      "提供男子牙齒護理的建議。",
+      "提供男子另一個看牙醫的時間。"
+     ]
+    },
+    {
+     "audio": "N18",
+     "a": 1,
+     "o": [
+      "She doesn’t like the man.",
+      "She didn’t make it herself.",
+      "She doesn’t want to give away a recipe."
+     ],
+     "script": [
+      "M: I really enjoyed your chocolate cake at the party, Alma. Could you tell me how to make it?",
+      "W: Oh, no. I couldn’t possibly do that.",
+      "M: Is it a secret family recipe that’s been passed down through the generations?",
+      "W: Um... not exactly. I bought it at the supermarket!",
+      "Q: Why won’t the woman tell the man how to make the cake?"
+     ],
+     "zh": "為什麼女子不告訴男子蛋糕是如何做的？",
+     "scriptZh": [
+      "男：派對上妳那個巧克力蛋糕好好吃喔，艾瑪。可以告訴我怎麼做嗎？",
+      "女：不太可能耶。",
+      "男：是祕而不宣的祖傳食譜嗎？",
+      "女：嗯⋯⋯倒不是。它是在超市買的！",
+      "問：為什麼女子不告訴男子蛋糕是如何做的？"
+     ],
+     "oz": [
+      "她不喜歡男子。",
+      "那不是她自己做的。",
+      "她不想透露食譜。"
+     ]
+    },
+    {
+     "audio": "N19",
+     "a": 1,
+     "o": [
+      "In a restaurant.",
+      "In a supermarket.",
+      "In a kitchen."
+     ],
+     "script": [
+      "W: Are you looking for something, sir?",
+      "M: Yes, I can’t find the spaghetti.",
+      "W: It’s just down there—on the shelf below the rice.",
+      "M: Oh, yes, thank you! Also, when I was looking at the fruit, I couldn’t find any strawberries.",
+      "W: I’m sorry, strawberry season starts next week, so we won’t have any until then.",
+      "M: OK, thanks for your help.",
+      "Q: Where is this conversation taking place?"
+     ],
+     "zh": "這段對話發生在哪裡？",
+     "scriptZh": [
+      "女：先生，您在找什麼嗎？",
+      "男：是的，我找不到義大利麵條。",
+      "女：在下面那邊 —— 在米下方的貨架上。",
+      "男：喔，找到了，謝謝。另外，我在水果區沒看到草莓。",
+      "女：抱歉，草莓季下週才開始，所以要到那時候才會有。",
+      "男：好，謝謝。",
+      "問：這段對話發生在哪裡？"
+     ],
+     "oz": [
+      "在餐廳裡。",
+      "在超市裡。",
+      "在廚房裡。"
+     ]
+    },
+    {
+     "audio": "N20",
+     "a": 0,
+     "o": [
+      "A missing item.",
+      "A delayed train.",
+      "A broken phone."
+     ],
+     "script": [
+      "M: You seem worried, Gayle.",
+      "W: I can’t find my phone. I had it when we were at the train station, but it’s not in my purse now.",
+      "M: Would you like me to call lost and found at the station? Someone may have handed it in.",
+      "W: I hope they have! Yes, please give them a call.",
+      "Q: What are the speakers mainly discussing?"
+     ],
+     "zh": "說話者主要在討論什麼？",
+     "scriptZh": [
+      "男：妳看起來很焦慮耶，蓋兒。",
+      "女：我的手機不見了。我們在火車站時它還在，但現在我的包包裡沒有了。",
+      "男：要我打電話給車站的失物招領處嗎？也許有人拿去那裡了。",
+      "女：希望有！打吧。",
+      "問：說話者主要在討論什麼？"
+     ],
+     "oz": [
+      "物品遺失。",
+      "火車誤點。",
+      "手機壞掉。"
+     ]
+    },
+    {
+     "audio": "N21",
+     "a": 1,
+     "o": [
+      "His doctor.",
+      "His barber.",
+      "His manager."
+     ],
+     "script": [
+      "W: Can you pick me up from work tomorrow?",
+      "M: I’m sorry, I can’t—it’s the first of the month.",
+      "W: Why is that important? Do you have to go to the hospital or something?",
+      "M: No. I always get my hair cut on the first.",
+      "W: Maybe you should try a different style this time.",
+      "M: I like the way my hair looks!",
+      "Q: Who is the man going to see tomorrow?"
+     ],
+     "zh": "男子明天要見誰？",
+     "scriptZh": [
+      "女：你明天可以來接我下班嗎？",
+      "男：抱歉，沒辦法 —— 明天是一個月的第一天。",
+      "女：這一天很重要嗎？你是要去醫院還是幹嘛？",
+      "男：不是。我每個月的第一天都要去理髮。",
+      "女：也許你這次該換個不同的髮型。",
+      "男：我喜歡我的髮型！",
+      "問：男子明天要見誰？"
+     ],
+     "oz": [
+      "他的醫生。",
+      "他的理髮師。",
+      "他的經理。"
+     ]
+    },
+    {
+     "audio": "N22",
+     "a": 0,
+     "o": [
+      "He got a gift for his daughter.",
+      "He saw some great live music.",
+      "He bought a cheap ticket."
+     ],
+     "script": [
+      "M: I’m so happy—I got tickets to the Taylor Swift concert!",
+      "W: Wow! I didn’t know you’re a fan of her music.",
+      "M: I’m not—they’re for my daughter for her birthday.",
+      "W: She’s a lucky girl. They must’ve cost a lot of money.",
+      "M: They were certainly not cheap!",
+      "Q: Why is the man happy?"
+     ],
+     "zh": "男子為什麼很開心？",
+     "scriptZh": [
+      "男：我好樂 —— 我買到泰勒斯的演唱會門票了！",
+      "女：哇！我不知道你也迷她的音樂耶。",
+      "男：不是我 —— 這是買給我女兒的生日禮物。",
+      "女：她真幸運。票一定很貴吧。",
+      "男：確實不便宜！",
+      "問：男子為什麼很開心？"
+     ],
+     "oz": [
+      "他為女兒買了一份禮物。",
+      "他看了很棒的現場音樂會。",
+      "他買到便宜的票。"
+     ]
+    },
+    {
+     "audio": "N23",
+     "a": 2,
+     "o": [
+      "In a classroom.",
+      "In a bookstore.",
+      "In a museum."
+     ],
+     "script": [
+      "W: Excuse me. Is the ancient creatures exhibit on this floor?",
+      "M: No, it’s on the fourth floor. There are a lot of excellent exhibits on this floor, though. You can learn about life during the Middle Ages, for example.",
+      "W: Thank you, but it’s the ancient creatures that we want to see.",
+      "M: No problem—you can take the stairs over there.",
+      "Q: Where most likely are the speakers?"
+     ],
+     "zh": "說話者最有可能在哪裡？",
+     "scriptZh": [
+      "女：不好意思。遠古生物展是在這層樓嗎？",
+      "男：不是，它在四樓。不過這層也有很多好看的展覽啊。例如妳可以看看中世紀人的生活。",
+      "女：謝謝，但我們想看的是遠古生物。",
+      "男：沒問題 —— 妳可以走那邊的樓梯上去。",
+      "問：說話者最有可能在哪裡？"
+     ],
+     "oz": [
+      "教室裡。",
+      "書店裡。",
+      "博物館裡。"
+     ]
+    },
+    {
+     "audio": "N24",
+     "a": 1,
+     "o": [
+      "He will watch a race.",
+      "He hasn’t decided yet.",
+      "He must go to the office."
+     ],
+     "script": [
+      "M: Do you have any plans for the national holiday?",
+      "W: I’m going to watch the dragon boat races.",
+      "M: Are they fun to watch?",
+      "W: Oh, yes. I go every year. Have you made any plans?",
+      "M: No, not yet. My wife has to go to work, but I’m sure I’ll think of something.",
+      "Q: What is the man going to do on the holiday?"
+     ],
+     "zh": "男子假日時將會做什麼？",
+     "scriptZh": [
+      "男：妳國定假日有什麼計畫？",
+      "女：我要去看龍舟賽。",
+      "男：好看嗎？",
+      "女：很好看。我每年都去看。你有安排嗎？",
+      "男：還沒。我老婆要上班，但我應該可以想到點事情來做。",
+      "問：男子假日時將會做什麼？"
+     ],
+     "oz": [
+      "他會去看比賽。",
+      "他還沒決定。",
+      "他必須去辦公室。"
+     ]
+    },
+    {
+     "audio": "N25",
+     "a": 1,
+     "o": [
+      "He used to work at the gym.",
+      "He isn’t a member of the gym.",
+      "He has never been to a gym."
+     ],
+     "script": [
+      "W: Welcome to Ivy’s Gym! Are you a member?",
+      "M: No, I’m not. Is it possible to check out some of the equipment before I decide if I want to join?",
+      "W: Sure. I’ll ask one of our workers to show you around.",
+      "M: Thank you. I used to go to another gym in a different city, so I just want to make sure you have similar equipment.",
+      "Q: What do we find out about the man?"
+     ],
+     "zh": "關於男子我們得知什麼？",
+     "scriptZh": [
+      "女：歡迎光臨常春藤健身房！您是會員嗎？",
+      "男：不是。我可以在決定是否加入前看一下器材嗎？",
+      "女：當然。我請另一位員工帶您參觀。",
+      "男：謝謝。我之前有去另一個城市的健身房，所以我想確認你們有類似的器材。",
+      "問：關於男子我們得知什麼？"
+     ],
+     "oz": [
+      "他曾在健身房工作。",
+      "他不是這間健身房的會員。",
+      "他從未去過健身房。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "第四部分：短文聽解",
+   "short": "短文聽解",
+   "prompt": "請看三張圖片，聽一段短文和問題，選出最適合的圖片。",
+   "desc": "共 5 題。每題試題上有三張圖片，請聽一段短文和一個問題，選出最適合的圖片。",
+   "items": [
+    {
+     "audio": "N26",
+     "a": 0,
+     "optImgs": [
+      "img/g3l/R3Q26A.jpg",
+      "img/g3l/R3Q26B.jpg",
+      "img/g3l/R3Q26C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 26, please look at the three pictures.",
+      "A woman is talking about her plans. Which class will she sign up for?",
+      "I’m going to sign up for an exercise class to lose weight. I considered learning how to lift weights, but I don’t think that’s right for me. A friend invited me to a dancing class, but I’ve got two left feet! I think a swimming class will be better for me. I can exercise and enjoy the water at the same time!"
+     ],
+     "zh": "一名女子在談論她的計畫。她會報名哪一門課？",
+     "scriptZh": [
+      "第 26 題，請看這三張圖片。",
+      "一名女子在談論她的計畫。她會報名哪一門課？",
+      "我想要報名運動課程來減重。我考慮過重量訓練，但感覺不太適合。有朋友邀我上舞蹈課，但我舞跳得很爛！我想游泳課應該比較適合我。我可以邊運動邊玩水！"
+     ]
+    },
+    {
+     "audio": "N27",
+     "a": 1,
+     "optImgs": [
+      "img/g3l/R3Q27A.jpg",
+      "img/g3l/R3Q27B.jpg",
+      "img/g3l/R3Q27C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 27, please look at the three pictures.",
+      "Listen to a man talking. What is most important to him?",
+      "My wife and I are looking for a new home. We want to live somewhere close to public transportation. Being near a subway station or a bus stop is the most important thing for us. It would also be nice to live near a park so we could take a walk in the evening. Plus, if we have kids, they could play there, too."
+     ],
+     "zh": "請聽一名男子說話。對他來說什麼最重要？",
+     "scriptZh": [
+      "第 27 題，請看這三張圖片。",
+      "請聽一名男子說話。對他來說什麼最重要？",
+      "我和老婆在找一個新家。我們想住離大眾運輸近的地方。靠近地鐵站或公車站對我們來說最為重要。如果住在公園附近也不錯，我們可以在傍晚時去散步。而且如果我們有了小孩，他們也可以在那裡玩。"
+     ]
+    },
+    {
+     "audio": "N28",
+     "a": 2,
+     "optImgs": [
+      "img/g3l/R3Q28A.jpg",
+      "img/g3l/R3Q28B.jpg",
+      "img/g3l/R3Q28C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 28, please look at the three pictures.",
+      "Listen to a telephone message. Where is the woman?",
+      "Hi, honey, it’s me. I can’t pick up Matthew from his English class because I’m still in my guitar class. The teacher was late to arrive, so we’re going to stay later and continue playing. Can you pick Matthew up and take him to his drawing class? Thank you!"
+     ],
+     "zh": "請聽一則電話留言。女子在哪裡？",
+     "scriptZh": [
+      "第 28 題，請看這三張圖片。",
+      "請聽一則電話留言。女子在哪裡？",
+      "嗨，親愛的，是我。馬修英文課下課時我沒法去接他，因為我還在上吉他課。老師遲到，所以我們還在練習，會晚一點下課。你可以去接馬修然後帶他去上繪畫課嗎？感恩。"
+     ]
+    },
+    {
+     "audio": "N29",
+     "a": 1,
+     "optImgs": [
+      "img/g3l/R3Q29A.jpg",
+      "img/g3l/R3Q29B.jpg",
+      "img/g3l/R3Q29C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 29, please look at the three pictures.",
+      "Listen to a man talking. Where is he?",
+      "Ladies and gentlemen, welcome on board our city tour bus. First, we will pass by the City Center Plaza, which has many famous buildings. There will be many people taking pictures there. Next, we will arrive at the beautiful Riverside Park, where many people enjoy riding their bicycles."
+     ],
+     "zh": "請聽一名男子說話。他在哪裡？",
+     "scriptZh": [
+      "第 29 題，請看這三張圖片。",
+      "請聽一名男子說話。他在哪裡？",
+      "各位女士先生，歡迎搭乘我們的市區觀光巴士。首先我們會經過有許多知名建築的市中心廣場。有許多人都會在那裡拍照。接著我們會抵達美麗的河濱公園，許多人會在那裡騎自行車。"
+     ]
+    },
+    {
+     "audio": "N30",
+     "a": 0,
+     "optImgs": [
+      "img/g3l/R3Q30A.jpg",
+      "img/g3l/R3Q30B.jpg",
+      "img/g3l/R3Q30C.jpg"
+     ],
+     "o": [
+      "A",
+      "B",
+      "C"
+     ],
+     "script": [
+      "For Question Number 30, please look at the three pictures.",
+      "A man is talking about his trip to the beach. What did he do there?",
+      "I went to the beach last weekend. There were lots of people lying in the sun because the weather was nice and warm. I planned to go surfing and have fun in the sea, but I noticed that there was a lot of trash on the beach. So, I decided that I would spend the afternoon picking up the garbage and making the beach cleaner."
+     ],
+     "zh": "一名男子在談論他的海灘之旅。他在那裡做了什麼？",
+     "scriptZh": [
+      "第 30 題，請看這三張圖片。",
+      "一名男子在談論他的海灘之旅。他在那裡做了什麼？",
+      "我上禮拜去海灘。因為天氣好又溫暖，所以有很多人在那裡做日光浴。我原本打算去衝浪、享受海水，但我看到海灘上有好多垃圾。所以我決定用整個下午時間撿垃圾，讓海灘變得更乾淨。"
+     ]
+    }
+   ]
+  }
+ ]
+}, {
+  id: 'G3', title: '第 3 回', sub: '閱讀能力測驗', total: 30, time: '35 分鐘',
+  passages: {
+    p11: { kind: 'text', title: 'Questions 11–14', paras: [
+      'There is an English idiom that seems a bit curious: “once in a blue moon.” If something happens once in a blue moon, it occurs only rarely. But what exactly is a blue moon? The expression (11) the color of the moon. The moon is still yellow in a blue moon. Instead, it depends on how many full moons (12) in a year. A full moon, when the moon (13) as a full circle to the naked eye, usually happens about once a month. (14) However, about every two or three years, there will be 13 full moons in a year. The 13th moon is known as a blue moon.' ] },
+    p15: { kind: 'text', title: 'Questions 15–18', paras: [
+      'Lots of people love chocolate, ice cream, and other delicious treats. Sure, these desserts (15) good, but they aren’t good for your health. The reason is that they have a large amount of sugar. Too much sugar is bad for your body. First, it can make you (16) weight, which is not good. Second, it can create serious health problems, (17) . It may even make you more likely to get cancer. How can you stop (18) so much sugar? Check the packages of the food you buy. Sodas, for example, have lots of sugar. Don’t buy food with high amounts of sugar in them. Your body will thank you if you take in less sugar.' ] },
+    p19: { kind: 'html', title: 'Questions 19–21',
+      html: '<div class="menu"><h5>🏨 Hotel High Time, Kansas City — Jobs Available</h5><table><tr><th>Job</th><th>Duties</th><th>Wage</th></tr>' +
+        '<tr><td>Porter</td><td>Carry guests’ bags; deliver items to guests’ rooms; provide directions</td><td>$12 / hour</td></tr>' +
+        '<tr><td>Maid</td><td>Clean guests’ hotel rooms; deal with supplies; report any problems with rooms</td><td>$14 / hour</td></tr>' +
+        '<tr><td>Desk Clerk</td><td>Help guests check in and out; handle reservations; help with questions</td><td>$16 / hour</td></tr>' +
+        '<tr><td>Cook</td><td>Prepare meals for guests; keep the kitchen clean; plan menus for guests</td><td>$18 / hour</td></tr></table></div>' +
+        '<div class="mail"><div class="hd"><b>From:</b> j.pritchard@hotel-high-time.com<br><b>To:</b> annie_nguyen@zmail.com<br><b>Subject:</b> Hotel High Time Job</div><div class="bd">' +
+        '<p>Dear Ms. Nguyen,</p><p>Thank you for coming to the interview at the hotel last week. I was impressed by your experience, and I would like to invite you back for a second interview. This will give you the opportunity to meet our senior desk clerk, who will be your manager if you are offered the position. The interview will take place on Thursday, August 8, at 3:00 p.m. If you are not able to attend the interview at this time, please let us know as soon as possible. Please bring the résumé and references you brought to the last interview.</p>' +
+        '<p>Thank you.</p><p>Yours sincerely,</p><p>Jed Pritchard<br>Hotel High Time<br>Kansas City</p></div></div>',
+      text: 'Hotel High Time, Kansas City — Jobs Available\nPorter – Carry guests’ bags; deliver items to guests’ rooms; provide directions – $12 / hour\nMaid – Clean guests’ hotel rooms; deal with supplies; report any problems with rooms – $14 / hour\nDesk Clerk – Help guests check in and out; handle reservations; help with questions – $16 / hour\nCook – Prepare meals for guests; keep the kitchen clean; plan menus for guests – $18 / hour\n\nEmail: Dear Ms. Nguyen, Thank you for coming to the interview at the hotel last week. I was impressed by your experience, and I would like to invite you back for a second interview. This will give you the opportunity to meet our senior desk clerk, who will be your manager if you are offered the position. The interview will take place on Thursday, August 8, at 3:00 p.m. If you are not able to attend the interview at this time, please let us know as soon as possible. Please bring the résumé and references you brought to the last interview. —Jed Pritchard' },
+    p22: { kind: 'text', title: 'Questions 22–24', paras: [
+      'Dementia is a disease that can affect older people. It causes them to forget things and makes them feel confused. There is no cure for the disease, so scientists have been looking for ways to make the lives of people with dementia easier and happier. One such way is to get them a robodog, or a robot dog. In many ways, these dogs look and act like real pets: they make barking sounds; they have a “heart” that beats; and they respond to being touched. However, they do not need to be walked or fed. This makes them great for people who would find it very difficult to look after a real pet. The robodogs may not be suitable for every person who has dementia. Some people may think the dog is 100% real and wonder why it is not behaving like a pet they used to have. For others, though, a robodog could provide a source of comfort during a very difficult time in their lives.' ] },
+    p25: { kind: 'html', title: 'Questions 25–27',
+      html: '<div class="notice" style="background:#fff;border-style:double;border-width:5px;border-color:#94a3b8"><b style="color:#334155;font-style:italic">Albie’s Americana Diner<br>Opening This Weekend!</b>If you love American food, then come on down to Albie’s Americana Diner this weekend! Located on Main Street, right in the heart of the city, this new restaurant serves great American dishes. From hot dogs and pizzas to breakfast pancakes, everything on the menu is delicious! But save room for Albie’s hamburger—our special dish that we know you’ll love. Albie’s Americana Diner is open on Saturdays and Sundays from 8:00 a.m. to 10:00 p.m., and on Mondays to Fridays from 9:00 a.m. to 9:00 p.m. And, if you bring this ad to the diner on the opening weekend, you’ll get a strawberry or chocolate milkshake free! But come early—there’s likely to be a long line of hungry and thirsty customers!</div>',
+      text: 'Albie’s Americana Diner — Opening This Weekend!\nIf you love American food, then come on down to Albie’s Americana Diner this weekend! Located on Main Street, right in the heart of the city, this new restaurant serves great American dishes. From hot dogs and pizzas to breakfast pancakes, everything on the menu is delicious! But save room for Albie’s hamburger—our special dish that we know you’ll love. Albie’s Americana Diner is open on Saturdays and Sundays from 8:00 a.m. to 10:00 p.m., and on Mondays to Fridays from 9:00 a.m. to 9:00 p.m. And, if you bring this ad to the diner on the opening weekend, you’ll get a strawberry or chocolate milkshake free! But come early—there’s likely to be a long line of hungry and thirsty customers!' },
+    p28: { kind: 'text', title: 'Questions 28–30', paras: [
+      'During COVID-19, people were encouraged to practice social distancing. This meant that we had to keep away from others as much as possible to reduce the spread of a virus. For example, we were told to stand one or two meters away from others in shops and restaurants. Now, a study in Science Advances has shown that bees practice social distancing, too. When their hive is faced with a virus, the bees change how they act. The younger bees, who are considered more important, stay close to the center of the hive, while the older bees stay near the outside. The bees have learned over time that increasing the distance between the groups slows down the spread of the virus. The bees that catch the virus take part in fewer “dances” to avoid passing on the virus. They also clean each other more often. This can be considered similar to humans who washed their hands more often during COVID-19. This knowledge may help people who keep bees to support the insects and make sure their hives are healthy.' ] }
+  },
+  sections: [
+    { name: '第一部分：詞彙', short: '詞彙', desc: '共 10 題，每個題目裡有一個空格。請從四個選項中選出一個最適合題意的字或詞作答。', items: [
+      { q: 'James ______ to be angry, but no one knew why he seemed to be mad.', o: ['debated', 'accepted', 'invented', 'appeared'], a: 3 },
+      { q: 'After Tina moved to a new city, she was ______ because she didn’t know anyone.', o: ['lonely', 'double', 'regular', 'stormy'], a: 0 },
+      { q: 'Louise wanted to buy the car, but the ______ was too high for her.', o: ['judge', 'price', 'style', 'ankle'], a: 1 },
+      { q: 'The old man was so weak that he couldn’t ______ lift up his arm.', o: ['alone', 'please', 'even', 'else'], a: 2 },
+      { q: 'When you are riding a scooter, you need to wear a helmet for ______.', o: ['operation', 'protection', 'direction', 'vacation'], a: 1 },
+      { q: 'Because of the heavy rain, the baseball game was ______.', o: ['called off', 'figured out', 'heard about', 'laughed at'], a: 0 },
+      { q: 'The family often ______ in the living room to watch TV.', o: ['matches', 'confuses', 'handles', 'gathers'], a: 3 },
+      { q: 'To lose weight, Jason decided to eat fruit ______ snacks like potato chips.', o: ['by means of', 'in place of', 'in need of', 'for fear of'], a: 1 },
+      { q: 'Joanne wants to improve the ______ of her English, but she’s too lazy to study hard.', o: ['height', 'level', 'glove', 'floor'], a: 1 },
+      { q: 'You should be careful about which links you ______ on the internet.', o: ['click', 'waste', 'sweep', 'allow'], a: 0 } ] },
+    { name: '第二部分：段落填空', short: '段落填空', desc: '共 8 題，包括二個段落，每個段落各含四個空格。每格均有四個選項，請依照文意選出最適合的答案。', items: [
+      { p: 'p11', o: ['has no choice but to', 'has nothing to do with', 'has no idea about', 'has an interest in'], a: 1 },
+      { p: 'p11', o: ['there is', 'is there', 'there are', 'are there'], a: 2 },
+      { p: 'p11', o: ['appears', 'shouts', 'employs', 'charges'], a: 0 },
+      { p: 'p11', o: ['There are some interesting beliefs that involve full moons.', 'It is well known that the moon can control the tides on Earth.', 'In fact, blue moons are not that rare in reality.', 'That means there are typically 12 full moons in a year.'], a: 3 },
+      { p: 'p15', o: ['print', 'attend', 'taste', 'decide'], a: 2 },
+      { p: 'p15', o: ['gain', 'gaining', 'gained', 'to gain'], a: 0 },
+      { p: 'p15', o: ['such as too much food', 'including heart disease', 'as well as getting sick', 'in the first place'], a: 1 },
+      { p: 'p15', o: ['eat', 'ate', 'eaten', 'eating'], a: 3 } ] },
+    { name: '第三部分：閱讀理解', short: '閱讀理解', desc: '共 12 題，包括 4 個題組，每個題組含 1 至 2 篇短文，與數個相關的四選一的選擇題。', items: [
+      { p: 'p19', q: 'Which job did Ms. Nguyen apply for?', optImgs: ['img/g3r/Q19A.jpg', 'img/g3r/Q19B.jpg', 'img/g3r/Q19C.jpg', 'img/g3r/Q19D.jpg'], o: ['A', 'B', 'C', 'D'], a: 2 },
+      { p: 'p19', q: 'If Ms. Nguyen gets the job, how much will she earn every hour?', o: ['Twelve dollars', 'Fourteen dollars', 'Sixteen dollars', 'Eighteen dollars'], a: 2 },
+      { p: 'p19', q: 'What is the purpose of the email?', o: ['To ask for some missing information', 'To invite Ms. Nguyen to a first interview', 'To offer Ms. Nguyen a job at the hotel', 'To ask Ms. Nguyen to come to another interview'], a: 3 },
+      { p: 'p22', q: 'What is the main purpose of the article?', o: ['To discuss different methods for curing a horrible disease', 'To introduce an item that might make people with dementia happy', 'To talk about how robots are changing different industries', 'To tell readers about a new disease that is affecting older people'], a: 1 },
+      { p: 'p22', q: 'Based on the article, what can a robodog NOT do?', o: ['Lick a face', 'Make a noise', 'Respond to a touch', 'Copy a heartbeat'], a: 0 },
+      { p: 'p22', q: 'Why might a robodog not be suitable for someone with dementia?', o: ['The robodog might be too expensive.', 'The robodog might be far too big.', 'The robodog might confuse the person.', 'The robodog might make the house dirty.'], a: 2 },
+      { p: 'p25', q: 'Which is Albie’s Americana Diner’s special dish?', optImgs: ['img/g3r/Q25A.jpg', 'img/g3r/Q25B.jpg', 'img/g3r/Q25C.jpg', 'img/g3r/Q25D.jpg'], o: ['A', 'B', 'C', 'D'], a: 2 },
+      { p: 'p25', q: 'What is true of Albie’s Americana Diner?', o: ['It is open for longer on weekends.', 'It can be found outside of the town.', 'It is closed on one day of the week.', 'It does not serve breakfast dishes.'], a: 0 },
+      { p: 'p25', q: 'Why should someone take the ad to the diner?', o: ['To get money off their food', 'To get a drink at no cost', 'To go directly to the front of the line', 'To help them find where the restaurant is at'], a: 1 },
+      { p: 'p28', q: 'What is the main idea of the article?', o: ['Bees need bigger hives to stay healthy.', 'Social distancing was not very effective.', 'Bees act in a similar way to humans when they are sick.', 'COVID-19 can affect bees and other insects.'], a: 2 },
+      { p: 'p28', q: 'What do younger bees do when their hive is affected by a virus?', o: ['They make less honey.', 'They stay outside the hive.', 'They avoid the older bees.', 'They visit more flowers.'], a: 2 },
+      { p: 'p28', q: 'What do bees do more often when they have a virus?', o: ['Fly around in the fresh air', 'Help to keep other bees clean', 'Take part in dances in the hive', 'Give sick bees their food'], a: 1 } ] }
+  ]
 } ];
 EXAMS.forEach(X => {
   X.items = []; let n = 0;
   X.sections.forEach((s, si) => s.items.forEach(it => { n++; Object.assign(it, { n, si, X }); X.items.push(it); }));
+  const Z = ZH[X.id];
+  if (Z) {
+    Object.entries(Z.passages || {}).forEach(([k, v]) => { if (X.passages[k]) X.passages[k].zh = v; });
+    X.items.forEach(it => { const z = Z.items[it.n]; if (z) { if (z.zh) it.zh = z.zh; if (z.oz && z.oz.some(Boolean)) it.oz = z.oz; if (z.scriptZh) it.scriptZh = z.scriptZh; } });
+  }
   if (X.kind === 'listen') X.items.forEach(it => {
     const s = it.script || [];
     it.lq = (s.find(l => /^Q:/.test(l)) || (it.si === 0 ? s.find(l => /\?$/.test(l) && !/^[ABC]\./.test(l)) : it.si === 1 ? s[0] : s[1]) || '').replace(/^Q:\s*/, '');
@@ -695,6 +2437,7 @@ player.addEventListener('error', () => { const c = player.error ? player.error.c
 function stopAudio() { try { player.pause(); } catch (e) {} playingIdx = -1; updatePlayUI(); }
 function playItem(fromClick) {
   const k = ex.i, it = ex.items[k]; if (!it || !it.audio) return;
+  if (!ASSETS[it.audio]) { audioErr = '這題的錄音還沒有放上來。'; updatePlayUI(); return; }
   if (playingIdx === k && !player.paused) { if (ex.mode !== 'exam') player.pause(); updatePlayUI(); return; }
   if (playingIdx === k && player.paused && !player.ended && player.currentTime > 0) { player.play().catch(() => {}); return; }
   if (ex.mode === 'exam' && (ex.plays[k] || 0) >= 1) return;
@@ -779,6 +2522,7 @@ function renderExam() {
   if (playingIdx !== ex.i && playingIdx !== -1) stopAudio();
   const answered = ex.ans[ex.i] != null;
   const reveal = ex.mode === 'review' || (ex.mode === 'practice' && answered);
+  const showZh = reveal;
   $('exam-mode').textContent = { practice: '✏️ 練習模式', exam: '⏱ 考試模式', review: '📖 看詳解' }[ex.mode];
   $('exam-timer').hidden = ex.mode === 'review';
   $('sec-name').textContent = sec.name;
@@ -801,7 +2545,13 @@ function renderExam() {
 
   // 文章
   const body = $('exam-body');
-  if (it.p) { renderPassage(X.passages[it.p], it); $('passage').hidden = false; body.classList.add('two'); }
+  if (it.p) {
+    renderPassage(X.passages[it.p], it); $('passage').hidden = false; body.classList.add('two');
+    const P = X.passages[it.p];
+    // 練習模式：同一篇文章的題目都寫完，才顯示整篇翻譯（避免先看到後面空格的答案）
+    const groupDone = ex.items.every((x, j) => x.X !== X || x.p !== it.p || ex.ans[j] != null);
+    if (P.zh && (ex.mode === 'review' || (ex.mode === 'practice' && groupDone))) $('passage').insertAdjacentHTML('beforeend', `<details class="script zhd"${ex.mode === 'practice' ? ' open' : ''}><summary>📄 中文翻譯</summary><div class="zhtext">${esc(P.zh)}</div></details>`);
+  }
   else { $('passage').hidden = true; body.classList.remove('two'); }
 
   // 題目
@@ -813,12 +2563,13 @@ function renderExam() {
   if (!isL && reveal && it.q && /_{2,}/.test(it.q)) {
     $('eq-text').innerHTML = esc(it.q).replace(/_{2,}/g, `<span class="blank filled">${esc(it.o[it.a])}</span>`);
   }
+  if (showZh && it.zh) $('eq-text').insertAdjacentHTML('beforeend', `<div class="zh-line">中文：${esc(it.zh)}</div>`);
   const extra = $('eq-extra'); extra.innerHTML = '';
   if (it.figure) extra.innerHTML = `<img class="figure" src="${it.figure}" alt="第 ${it.n} 題的圖">`;
   if (isL) {
     let h = '<div class="abox"><button class="play" id="btn-play">▶️ 播放錄音</button><div class="abar"><i id="a-prog"></i></div><div class="note" id="a-note"></div></div>';
     if (it.pic) h += `<figure class="lpic"><figcaption>${esc(it.picLabel || '')}</figcaption><img class="figure" src="${assetURL(it.pic)}" alt="${esc(it.picLabel || '圖片')}"></figure>`;
-    if (reveal && it.script) h += `<details class="script"${ex.mode === 'review' ? ' open' : ''}><summary>📄 錄音原文</summary>${it.script.map(l => `<p>${esc(l)}</p>`).join('')}</details>`;
+    if (reveal && it.script) h += `<details class="script"${ex.mode === 'review' ? ' open' : ''}><summary>📄 錄音原文${it.scriptZh ? '＋中文翻譯' : ''}</summary>${it.script.map(l => `<p>${esc(l)}</p>`).join('')}${it.scriptZh ? '<p class="zh-line" style="margin-top:10px">【中文翻譯】</p>' + it.scriptZh.map(l => `<p class="zh-line" style="margin:2px 0">${esc(l)}</p>`).join('') : ''}</details>`;
     extra.innerHTML = h;
     $('btn-play').onclick = () => playItem(true);
     updatePlayUI();
@@ -832,7 +2583,7 @@ function renderExam() {
     b.append(el('span', 'n letter', LETTERS[k]));
     if (it.optImgs) { b.classList.add('imgopt'); const im = el('img'); im.src = it.optImgs[k]; im.alt = '圖 ' + LETTERS[k]; b.append(im); }
     else if (it.hideOpts && !reveal) { b.classList.add('hid'); b.append(el('span', null, '（請聽錄音）')); }
-    else b.append(el('span', null, it.figure ? `圖中的 ${o}` : o));
+    else { const sp = el('span', null, it.figure ? `圖中的 ${o}` : o); if (showZh && it.oz && it.oz[k]) sp.append(el('span', 'oz', it.oz[k])); b.append(sp); }
     if (reveal) {
       b.disabled = true;
       if (k === it.a) b.classList.add('ok');
@@ -874,7 +2625,7 @@ function choose(k) {
     else recordGept(it, k);
     updateCounts();
     renderExam();
-    if (k === it.a && it.X.kind !== 'listen') setTimeout(() => { if (ex.items[ex.i] === it && ex.i < ex.items.length - 1 && ex.mode === 'practice') { ex.i++; renderExam(); } }, 1100);
+    // 不自動跳下一題，讓孩子有時間看詳解和中文翻譯
   } else {
     ex.ans[ex.i] = k;
     renderExam();
@@ -955,7 +2706,8 @@ function geptItem(it, yours, count) {
   const isL = it.X.kind === 'listen';
   const qt = isL ? '🎧 ' + (it.lq || it.X.sections[it.si].prompt) : (it.q ? it.q : `（段落填空）文章第 ${it.n} 格`);
   info.append(el('div', 'meta', `${it.X.title}・第 ${it.n} 題・${it.X.sections[it.si].short}`), el('div', 'q', qt));
-  const ansTxt = (it.optImgs || it.figure) ? `圖 ${LETTERS[it.a]}` : `${LETTERS[it.a]}. ${it.o[it.a]}`;
+  if (it.zh) info.append(el('div', 'zh-line', '中文：' + it.zh));
+  const ansTxt = (it.optImgs || it.figure) ? `圖 ${LETTERS[it.a]}` : `${LETTERS[it.a]}. ${it.o[it.a]}` + (it.oz && it.oz[it.a] ? `（${it.oz[it.a]}）` : '');
   info.append(el('div', 'ans', '✓ ' + ansTxt));
   const meta = el('div', 'meta');
   if (yours) meta.append(el('span', 'yours', '✗ 你選：' + yours));
@@ -963,12 +2715,12 @@ function geptItem(it, yours, count) {
   info.append(meta);
   if (isL && it.script) {
     const d = el('details', 'src'); d.append(el('summary', null, '📄 錄音原文'));
-    const t = el('div'); t.style.whiteSpace = 'pre-line'; t.textContent = it.script.join('\n'); d.append(t);
+    const t = el('div'); t.style.whiteSpace = 'pre-line'; t.textContent = it.script.join('\n') + (it.scriptZh ? '\n\n【中文翻譯】\n' + it.scriptZh.join('\n') : ''); d.append(t);
     info.append(d);
   }
   if (it.p) {
     const d = el('details', 'src'); d.append(el('summary', null, '📄 看原文'));
-    const t = el('div'); t.style.whiteSpace = 'pre-line'; t.textContent = passageText(it.X.passages[it.p]); d.append(t);
+    const P = it.X.passages[it.p]; const t = el('div'); t.style.whiteSpace = 'pre-line'; t.textContent = passageText(P) + (P.zh ? '\n\n【中文翻譯】\n' + P.zh : ''); d.append(t);
     info.append(d);
   }
   li.append(info);
