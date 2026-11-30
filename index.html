@@ -238,6 +238,9 @@ button:focus-visible{outline:3px solid var(--sky400);outline-offset:2px}
 .qbox .zh-line{font-size:16px;text-align:center}
 .opt .oz{display:block;font-size:14px;color:var(--slate500);font-weight:500;margin-top:2px}
 .zhd{margin-top:12px;font-size:16px;line-height:1.75}
+.zhtop{margin:0 0 14px;background:#fff7ed;border:2px solid #fdba74;border-style:solid}
+.zhtop summary{font-size:17px;color:#c2410c;padding:4px 0}
+.zhhint{margin:0 0 12px;padding:8px 12px;border-radius:12px;background:var(--slate100);color:var(--slate500);font-size:14px;font-weight:600}
 .zhd .zhtext{white-space:pre-line;margin-top:6px;color:var(--slate700)}
 .qpane{display:flex;flex-direction:column;gap:14px}
 .opt .n.letter{font-size:18px}
@@ -2462,6 +2465,7 @@ function updatePlayUI() {
 ['timeupdate', 'play', 'pause', 'ended'].forEach(ev => player.addEventListener(ev, updatePlayUI));
 function playAsset(key) { stopAudio(); playingIdx = -2; const p = startSrc(key); if (p && p.catch) p.catch(() => {}); }
 
+let zhOpen = false;
 const ex = { items: [], X: null, i: 0, ans: [], mode: 'practice', source: 'exam', start: 0, elapsed: 0, timer: null, title: '' };
 function startExam(items, X, mode, source) {
   Object.assign(ex, { items: items.slice(), X, i: 0, ans: new Array(items.length).fill(null), plays: [], mode, source,
@@ -2549,8 +2553,16 @@ function renderExam() {
     renderPassage(X.passages[it.p], it); $('passage').hidden = false; body.classList.add('two');
     const P = X.passages[it.p];
     // 練習模式：同一篇文章的題目都寫完，才顯示整篇翻譯（避免先看到後面空格的答案）
+    // 閱讀理解：寫完這一題就能看翻譯；段落填空：整段的空格都寫完才顯示（避免先看到後面空格的答案）
+    const isCloze = !X.sections[it.si].items.some(x => x.q);
     const groupDone = ex.items.every((x, j) => x.X !== X || x.p !== it.p || ex.ans[j] != null);
-    if (P.zh && (ex.mode === 'review' || (ex.mode === 'practice' && groupDone))) $('passage').insertAdjacentHTML('beforeend', `<details class="script zhd"${ex.mode === 'practice' ? ' open' : ''}><summary>📄 中文翻譯</summary><div class="zhtext">${esc(P.zh)}</div></details>`);
+    const canShow = ex.mode === 'review' || (ex.mode === 'practice' && (isCloze ? groupDone : answered));
+    if (P.zh && canShow) {
+      $('passage').insertAdjacentHTML('afterbegin', `<details class="script zhd zhtop"${ex.mode === 'review' || zhOpen ? ' open' : ''}><summary>📖 看整篇中文翻譯</summary><div class="zhtext">${esc(P.zh)}</div></details>`);
+      $('passage').querySelector('.zhtop').addEventListener('toggle', e => { zhOpen = e.target.open; });
+    } else if (P.zh && ex.mode === 'practice') {
+      $('passage').insertAdjacentHTML('afterbegin', `<div class="zhhint">📖 ${isCloze ? '這段的空格都寫完後' : '寫完這一題後'}，可以看整篇中文翻譯</div>`);
+    }
   }
   else { $('passage').hidden = true; body.classList.remove('two'); }
 
