@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全民英檢初級模擬考</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+/* 畫風：與「英文單字漸進式挖空遊戲」相同 */
+:root{
+  --sky50:#f0f9ff; --sky100:#e0f2fe; --sky200:#bae6fd; --sky400:#38bdf8; --sky500:#0ea5e9; --sky600:#0284c7; --sky700:#0369a1;
+  --pink500:#ec4899; --pink600:#db2777; --amber300:#fcd34d; --amber400:#fbbf24; --amber900:#78350f;
+  --violet500:#8b5cf6; --green50:#f0fdf4; --green500:#22c55e; --green600:#16a34a; --red50:#fef2f2; --red500:#ef4444;
+  --slate100:#f1f5f9; --slate200:#e2e8f0; --slate400:#94a3b8; --slate500:#64748b; --slate700:#334155; --slate800:#1e293b;
+  --shadow3d:0 6px 0 rgba(0,0,0,.18);
+  --f:"Fredoka","Noto Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{font-family:var(--f);color:var(--slate700);font-size:17px;line-height:1.5;min-height:100vh;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle at 10% 10%,#fff7ae 0 12%,transparent 13%),
+             radial-gradient(circle at 90% 20%,#ffd6e7 0 10%,transparent 11%),
+             radial-gradient(circle at 80% 90%,#c9f2ff 0 14%,transparent 15%),
+             linear-gradient(160deg,#e0f4ff 0%,#fff4e0 100%);background-attachment:fixed}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:700;color:var(--slate800)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--sky400);outline-offset:2px}
+.muted{color:var(--slate500)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.emo{display:inline-block;line-height:1;font-style:normal}
+
+.screen{display:none;max-width:860px;margin:0 auto;padding:16px 16px 64px;flex-direction:column;gap:18px}
+.screen.active{display:flex}
+
+/* 立體按鈕 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:16px;font-weight:700;font-size:16px;background:#fff;color:var(--slate700);box-shadow:var(--shadow3d);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--green500);color:#fff}
+.btn.small{min-height:40px;font-size:15px;padding:0 14px;border-radius:14px}
+.btn .emo{font-size:1.15em}
+.icon-btn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.14);border:2px solid var(--slate100);flex:none;font-size:18px;transition:transform .08s}
+.icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.14)}
+
+/* 頂部列 */
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{font-size:30px;line-height:1}
+.brand h1{font-size:clamp(20px,4.5vw,26px);color:var(--sky700)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--sky50);color:var(--sky700);white-space:nowrap}
+.tag.sun{background:var(--amber300);color:var(--amber900)}
+.tag.leaf{background:var(--green500);color:#fff}
+.tag.coral{background:var(--red50);color:var(--red500)}
+
+/* 卡片 */
+.card{background:rgba(255,255,255,.9);border-radius:28px;padding:22px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:16px}
+.card h2{font-size:24px}
+.eyebrow{font-size:16px;font-weight:700;color:var(--sky600)}
+.card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card-head p{margin:0;font-size:14px;color:var(--slate500);flex-basis:100%}
+
+/* 首頁 */
+.home-main{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding-top:2vh}
+.hero-emo{font-size:72px;line-height:1;margin-bottom:6px}
+.quiz-title{font-size:clamp(30px,6.5vw,42px);font-weight:700;margin:6px 0 0;color:var(--slate800)}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:560px}
+.lesson{min-height:92px;border-radius:24px;background:#fff;box-shadow:var(--shadow3d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .08s,box-shadow .08s;padding:8px}
+.lesson:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.lesson b{font-size:clamp(20px,4.5vw,24px);color:var(--sky700)}
+.lesson small{font-size:13px;color:var(--slate500);font-weight:600}
+.seg{display:flex;gap:8px;width:100%;max-width:560px;background:rgba(255,255,255,.7);padding:6px;border-radius:20px}
+.seg button{flex:1;min-height:52px;padding:0 10px;font-weight:700;font-size:clamp(15px,3.6vw,18px);border:2px solid var(--slate200);border-radius:16px;background:#fff;color:var(--slate500);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--sky500);color:#fff;border-color:var(--sky600);box-shadow:0 4px 0 var(--sky700)}
+.lesson .best{font-size:13px;font-weight:700;color:var(--green600)}
+.home-actions{display:flex;flex-direction:column;gap:14px;width:100%;max-width:360px}
+.home-actions .btn{min-height:64px;font-size:22px;border-radius:999px;width:100%}
+#btn-mix{background:var(--pink500);color:#fff}
+#btn-home-mistakes{background:var(--sky500);color:#fff}
+.count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--pink500);color:#fff;font-size:13px;font-weight:700}
+#btn-home-mistakes .count{background:#fff;color:var(--sky600)}
+
+/* 作答區 */
+.progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px;font-weight:700;color:var(--slate500)}
+.bar{flex:1 1 100%;height:12px;border-radius:99px;background:var(--slate100);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sky400);border-radius:99px;transition:width .3s}
+.dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dot{min-width:36px;height:36px;border-radius:12px;background:#fff;border:2px solid var(--slate200);font-weight:700;color:var(--slate400);display:grid;place-items:center;font-size:15px}
+.dot.ok{background:var(--green500);color:#fff;border-color:var(--green500)}
+.dot.bad{background:var(--red500);color:#fff;border-color:var(--red500)}
+.dot.cur{background:var(--sky500);color:#fff;border-color:var(--sky600);transform:scale(1.1)}
+.qbox{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 18px;border-radius:24px;background:var(--sky50);border:2px solid var(--sky100)}
+.qbox .lbl{font-size:15px;font-weight:700;color:var(--sky600)}
+.qbox .txt{font-weight:600;font-size:clamp(22px,4.6vw,30px);line-height:1.5;color:var(--slate800);text-align:left;white-space:pre-line;max-width:100%}
+.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--pink500);color:transparent;margin:0 4px;line-height:1.1}
+.blank.filled{color:var(--green600);border-bottom-color:var(--green500);min-width:0;padding:0 4px;animation:bounceIn .45s ease-out}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;min-height:68px;padding:12px 18px;border-radius:22px;background:#fff;box-shadow:var(--shadow3d);border:3px solid transparent;font-weight:600;font-size:clamp(18px,4vw,22px);color:var(--slate800);transition:transform .08s,box-shadow .08s}
+.opt:active:not([disabled]){transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.opt .n{flex:none;width:40px;height:40px;border-radius:14px;background:var(--amber300);color:var(--amber900);display:grid;place-items:center;font-weight:700;font-size:20px;box-shadow:0 4px 0 #e0a800}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--green500);background:var(--green50);color:var(--green600);animation:bounceIn .45s ease-out}
+.opt.ok .n{background:var(--green500);color:#fff;box-shadow:0 4px 0 var(--green600)}
+.opt.bad{border-color:var(--red500);background:var(--red50);color:var(--red500);animation:shake .4s ease}
+.opt.bad .n{background:var(--red500);color:#fff;box-shadow:0 4px 0 #b91c1c}
+.opt.dim{opacity:.45}
+@keyframes bounceIn{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.feedback{text-align:center;font-weight:700;font-size:22px;min-height:32px;color:var(--green600)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cbtn{min-height:80px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:clamp(17px,3.6vw,20px);box-shadow:var(--shadow3d);transition:transform .08s,box-shadow .08s;color:#fff}
+.cbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.cbtn[disabled]{opacity:.45;cursor:not-allowed}
+.cbtn .emo{font-size:26px}
+#btn-speak{background:var(--sky500)}
+#btn-restart{background:var(--amber400);color:var(--amber900)}
+
+/* 清單 */
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:2px solid var(--sky100);border-radius:20px;text-align:left}
+.item .info{flex:1;min-width:0}
+.item .q{font-weight:600;font-size:17px;color:var(--slate800);white-space:pre-line}
+.item .ans{font-weight:700;color:var(--green600);margin-top:4px}
+.item .yours{color:var(--red500);font-size:15px}
+.item .meta{font-size:14px;color:var(--slate500);display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:4px;align-items:center}
+.empty{text-align:center;color:var(--slate500);padding:20px;background:var(--sky50);border-radius:20px}
+
+/* 彈窗 */
+.modal-mask{display:none;position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.6);align-items:center;justify-content:center;padding:16px;overflow:auto}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:28px;padding:26px 22px;width:min(480px,100%);text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;margin:auto;animation:bounceIn .45s ease-out}
+.modal h3{font-size:26px}
+.modal .badge{font-size:56px;line-height:1}
+.big-word{font-weight:700;font-size:clamp(24px,6vw,34px);color:var(--pink600);background:#fdf2f8;border-radius:20px;padding:6px 20px;word-break:break-word}
+.score-big{font-weight:700;font-size:clamp(40px,10vw,56px);color:var(--sky600);line-height:1}
+.modal .row{justify-content:center;width:100%}
+.modal .row .btn{flex:1}
+.modal .list{width:100%;max-height:45vh;overflow:auto}
+#btn-wrong-next{background:var(--violet500);color:#fff}
+#btn-again{background:var(--pink500);color:#fff}
+.confetti{position:fixed;top:-20px;z-index:100;pointer-events:none;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:480px){.lessons{grid-template-columns:repeat(3,1fr);gap:10px}.lesson{min-height:80px;border-radius:20px}}
+
+/* ===== 首頁分頁 ===== */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px}
+.tabs button{min-height:64px;border-radius:22px;font-weight:700;font-size:clamp(16px,3.8vw,20px);background:#fff;color:var(--slate500);box-shadow:var(--shadow3d);border:3px solid transparent;transition:transform .08s,box-shadow .08s}
+.tabs button:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tabs button[aria-pressed="true"]{background:var(--violet500);color:#fff;border-color:#7c3aed}
+.sub{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+.exams{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:560px}
+@media (max-width:480px){.exams{grid-template-columns:1fr}}
+.exam-card{min-height:110px;border-radius:24px;background:#fff;box-shadow:var(--shadow3d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;transition:transform .08s,box-shadow .08s}
+.exam-card:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.exam-card b{font-size:24px;color:var(--sky700)}
+.exam-card small{font-size:14px;color:var(--slate500);font-weight:600}
+.exam-card .best{font-size:14px;font-weight:700;color:var(--green600)}
+.exam-card.soon{background:rgba(255,255,255,.6);box-shadow:none;border:2px dashed var(--slate200);cursor:default}
+#btn-gept-mistakes{background:var(--sky500);color:#fff}
+#btn-gept-mistakes .count{background:#fff;color:var(--sky600)}
+
+/* ===== 模擬考作答 ===== */
+#screen-exam{max-width:1240px}
+.tag.violet{background:#ede9fe;color:#6d28d9}
+.timer{font-variant-numeric:tabular-nums;font-size:16px;padding:6px 14px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.sec-head{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:20px;background:#fff7ed;border:2px solid #fed7aa}
+.sec-head b{font-size:19px;color:#c2410c}
+.sec-head p{margin:0;font-size:14px;color:var(--slate500)}
+.qnav{display:flex;flex-direction:column;gap:8px}
+.qnav .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qnav .grp > span{font-size:13px;font-weight:700;color:var(--slate500);min-width:64px}
+.qnav button{min-width:34px;height:34px;border-radius:11px;background:#fff;border:2px solid var(--slate200);font-weight:700;font-size:14px;color:var(--slate400)}
+.qnav button.done{background:var(--sky100);border-color:var(--sky200);color:var(--sky700)}
+.qnav button.ok{background:var(--green500);border-color:var(--green500);color:#fff}
+.qnav button.bad{background:var(--red500);border-color:var(--red500);color:#fff}
+.qnav button.cur{outline:3px solid var(--violet500);outline-offset:1px;transform:scale(1.08)}
+.exam-body{display:grid;gap:18px}
+.exam-body.two{grid-template-columns:1fr}
+@media (min-width:900px){
+  .exam-body.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  .exam-body.two .passage{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+}
+.passage{background:#fffdf7;border:2px solid var(--amber200);border-radius:24px;padding:18px 20px;font-size:clamp(17px,2.4vw,19px);line-height:1.75;color:var(--slate800)}
+.passage h4{margin:0 0 8px;font-size:15px;color:#b45309}
+.passage p{margin:0 0 10px}
+.passage .note{font-size:14px;color:var(--slate500)}
+.pn{display:inline-grid;place-items:center;min-width:44px;height:28px;padding:0 8px;margin:0 3px;border-radius:9px;background:var(--slate100);border:2px solid var(--slate200);font-weight:700;font-size:15px;color:var(--slate500);vertical-align:2px}
+.pn.cur{background:var(--pink500);border-color:var(--pink600);color:#fff}
+.pn.fill{background:var(--green50);border-color:var(--green500);color:var(--green600);min-width:0}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;display:flex;flex-direction:column;gap:2px}
+.msg.r{align-self:flex-end;align-items:flex-end}
+.msg .who{font-size:13px;font-weight:700;color:var(--slate500)}
+.msg .bub{padding:9px 14px;border-radius:18px 18px 18px 4px;background:#fff;border:2px solid var(--sky100);line-height:1.5}
+.msg.r .bub{border-radius:18px 18px 4px 18px;background:var(--sky500);border-color:var(--sky500);color:#fff}
+.mail{background:#fff;border:2px solid var(--slate200);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.mail .hd{background:var(--slate100);padding:10px 14px;font-size:14px;line-height:1.6;word-break:break-all}
+.mail .bd{padding:12px 14px;font-size:16px;line-height:1.65}
+.mail .bd p{margin:0 0 8px}
+.sched{border-collapse:collapse;margin:4px 0 8px}
+.sched td{padding:3px 14px 3px 0;font-weight:600}
+.notice{background:#fef3c7;border:3px dashed var(--amber400);border-radius:18px;padding:12px 14px;font-size:16px;line-height:1.65}
+.notice b{display:block;text-align:center;color:#b45309;font-size:18px;margin-bottom:4px}
+.web{background:#fff;border:2px solid var(--slate200);border-radius:16px;overflow:hidden}
+.web .url{background:var(--slate100);padding:8px 14px;font-size:14px;color:var(--slate500);font-weight:600}
+.web .wbody{padding:12px 16px}
+.web h5,.menu h5,.review h5{margin:0 0 8px;font-size:19px;color:var(--slate800)}
+.web ol{margin:0;padding-left:1.4em}.web li{margin:4px 0}
+.menu{background:#fff;border:2px solid #fbcfe8;border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.menu table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.menu th{background:#fdf2f8;color:var(--pink600);text-align:left;padding:6px 8px}
+.menu td{border-top:1px solid #fce7f3;padding:6px 8px;vertical-align:top}
+.menu td:first-child{font-weight:700;white-space:nowrap}.menu td:last-child{white-space:nowrap;font-weight:700}
+.menu .small{font-size:14px;color:var(--slate500);margin:8px 0 0}
+.review{background:#fff;border:2px solid var(--slate200);border-radius:16px;padding:12px 14px}
+.review p{margin:0 0 6px;font-size:16px}.review .sign{text-align:right;font-weight:700}
+.abox{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:#f5f3ff;border:2px solid #ddd6fe}
+.abox .play{min-height:62px;border-radius:18px;font-weight:700;font-size:20px;background:var(--violet500);color:#fff;box-shadow:0 5px 0 #6d28d9;transition:transform .08s,box-shadow .08s}
+.abox .play:active:not([disabled]){transform:translateY(4px);box-shadow:0 1px 0 #6d28d9}
+.abox .play[disabled]{background:#c4b5fd;box-shadow:none;cursor:default}
+.abar{height:10px;border-radius:99px;background:#ede9fe;overflow:hidden}
+.abar i{display:block;height:100%;width:0;background:var(--violet500);transition:width .25s linear}
+.abox .note{font-size:13px;color:#6d28d9;text-align:center}
+.lpic{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.lpic img{max-height:min(420px,60vh);width:auto;max-width:100%}
+.opts.imgs.three{grid-template-columns:repeat(3,1fr)}
+.opts.imgs.three .opt.imgopt img{height:clamp(110px,24vw,220px)}
+.lpic figcaption{font-weight:700;color:var(--slate500);font-size:14px}
+.qbox .txt.prompt{font-size:clamp(17px,3.2vw,20px);text-align:center;font-weight:600;color:var(--slate700)}
+.opt.hid span:last-child{color:var(--slate400);font-weight:600}
+.script{background:#fff;border:2px dashed var(--slate200);border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.6;color:var(--slate700)}
+.script summary{cursor:pointer;font-weight:700;color:var(--violet500)}
+.script p{margin:4px 0}
+.qpane{display:flex;flex-direction:column;gap:14px}
+.opt .n.letter{font-size:18px}
+.opt.sel{border-color:var(--sky500);background:var(--sky50)}
+.opt.sel .n{background:var(--sky500);color:#fff;box-shadow:0 4px 0 var(--sky700)}
+.pics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pic{background:#fff;border:2px solid var(--sky100);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:14px;color:var(--slate700);position:relative}
+.pic .e{font-size:44px;line-height:1.1}
+.pic .L{position:absolute;top:8px;left:10px;font-weight:700;color:var(--amber900);background:var(--amber300);border-radius:8px;padding:0 8px}
+.picnote{font-size:13px;color:var(--slate500);text-align:center;margin:-4px 0 0}
+.figure{width:100%;max-width:600px;align-self:center;background:#fff;border-radius:16px;border:2px solid var(--sky100);display:block;margin:0 auto}
+.opts.imgs{grid-template-columns:repeat(2,1fr)}
+.opt.imgopt{flex-direction:column;align-items:stretch;gap:8px;padding:10px;position:relative}
+.opt.imgopt .n{position:absolute;top:10px;left:10px;z-index:1}
+.opt.imgopt img{width:100%;height:clamp(150px,30vw,230px);object-fit:contain;border-radius:12px;background:#fff}
+.exam-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.exam-controls .btn{min-height:54px;font-size:18px;border-radius:18px}
+#btn-enext{background:var(--violet500);color:#fff}
+@media (max-width:520px){.exam-controls{gap:8px}.exam-controls .spacer{display:none}.exam-controls .btn{flex:1;padding:0 8px;font-size:16px}}
+#btn-esubmit{background:var(--pink500);color:#fff}
+
+/* ===== 成績頁 ===== */
+.result-head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.result-head .badge{font-size:60px;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:12px 10px;background:var(--sky50);border-radius:18px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:700;color:var(--sky600);line-height:1.2}
+.stat span{font-size:14px;color:var(--slate500);font-weight:600}
+details.src{margin-top:6px;font-size:14px;color:var(--slate500)}
+details.src summary{cursor:pointer;font-weight:700;color:var(--sky600)}
+details.src div{margin-top:6px;line-height:1.6;color:var(--slate700)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ======================= 首頁 ======================= -->
+<section id="screen-home" class="screen active">
+  <div class="topbar">
+    <div class="brand"><div class="logo" aria-hidden="true">🎧</div><h1>全民英檢初級模擬考</h1></div>
+  </div>
+  <section class="home-main">
+    <div>
+      <div class="hero-emo" aria-hidden="true">📝</div>
+      <div class="eyebrow">全民英檢初級・聽力＋閱讀</div>
+      <h2 class="quiz-title">英檢模擬考</h2>
+    </div>
+    <div class="exams" id="exam-list"></div>
+    <div class="home-actions">
+      <button class="btn" id="btn-gept-mistakes" data-icon="book">錯題本 <span class="count" id="gept-mistake-count">0</span></button>
+    </div>
+  </section>
+</section>
+
+<!-- ======================= 錯題本 ======================= -->
+<section id="screen-mistakes" class="screen">
+  <div class="topbar">
+    <button class="btn small" id="btn-mistakes-back" data-icon="back">首頁</button>
+  </div>
+  <section class="card">
+    <div class="card-head">
+      <h2>錯題本 <span class="tag sun" id="mistake-course"></span></h2>
+      <p>以下是曾經答錯的題目。在「練習錯題」中答對，就會從錯題本移除。</p>
+    </div>
+    <ul class="list" id="mistake-list"></ul>
+    <div class="row"><button class="btn primary" id="btn-practice-mistakes" data-icon="play">練習錯題</button><span class="spacer"></span><button class="btn small" id="btn-clear-mistakes" data-icon="trash">清空錯題本</button></div>
+  </section>
+</section>
+
+
+<!-- ======================= 英檢模擬考：作答 ======================= -->
+<section id="screen-exam" class="screen">
+  <div class="topbar">
+    <button class="btn small" id="btn-exam-back" data-icon="back">首頁</button>
+    <span class="tag sun" id="exam-name"></span>
+    <span class="tag violet" id="exam-mode"></span>
+    <span class="spacer"></span>
+    <span class="tag timer" id="exam-timer">⏱ 00:00</span>
+  </div>
+  <section class="card">
+    <div class="sec-head"><b id="sec-name"></b><p id="sec-desc"></p></div>
+    <div class="qnav" id="qnav"></div>
+    <div class="exam-body" id="exam-body">
+      <div class="passage" id="passage"></div>
+      <div class="qpane">
+        <div class="qbox"><span class="lbl" id="eq-num"></span><div class="txt" id="eq-text"></div></div>
+        <div id="eq-extra"></div>
+        <div class="opts" id="eopts"></div>
+        <div class="feedback" id="efeedback"></div>
+      </div>
+    </div>
+    <div class="exam-controls">
+      <button class="btn" id="btn-eprev">⬅️ 上一題</button>
+      <span class="spacer"></span>
+      <button class="btn" id="btn-esubmit" data-icon="check">交卷</button>
+      <button class="btn" id="btn-enext">下一題 ➡️</button>
+    </div>
+  </section>
+</section>
+
+<!-- ======================= 英檢模擬考：成績 ======================= -->
+<section id="screen-result" class="screen">
+  <div class="topbar">
+    <button class="btn small" id="btn-result-back" data-icon="back">首頁</button>
+  </div>
+  <section class="card">
+    <div class="result-head">
+      <div class="badge" id="r-badge">🎉</div>
+      <h2 id="r-title"></h2>
+      <div class="score-big" id="r-score"></div>
+      <div class="muted" id="r-time"></div>
+    </div>
+    <div class="stats" id="r-stats"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn" id="btn-review" data-icon="book">看詳解（每一題）</button>
+      <button class="btn" id="btn-exam-again" data-icon="again">再考一次</button>
+    </div>
+    <div class="card-head"><h2 style="font-size:20px" id="r-list-title">答錯的題目</h2></div>
+    <ul class="list" id="r-list"></ul>
+  </section>
+</section>
+
+<!-- ======================= 彈窗：選模式 ======================= -->
+<div class="modal-mask" id="modal-mode">
+  <div class="modal">
+    <div class="badge" aria-hidden="true">📝</div>
+    <h3 id="mode-title">選擇作答方式</h3>
+    <p class="muted" style="margin:0" id="mode-sub"></p>
+    <div class="list" style="gap:12px">
+      <button class="btn" id="btn-mode-practice" style="min-height:72px;flex-direction:column;gap:2px;background:var(--green500);color:#fff"><span>✏️ 練習模式</span><small style="font-weight:600;opacity:.9">每題寫完馬上知道對錯</small></button>
+      <button class="btn" id="btn-mode-exam" style="min-height:72px;flex-direction:column;gap:2px;background:var(--pink500);color:#fff"><span>⏱ 考試模式</span><small style="font-weight:600;opacity:.9">寫完整份再交卷看成績</small></button>
+    </div>
+    <button class="btn small" id="btn-mode-cancel">取消</button>
+  </div>
+</div>
+
+<!-- ======================= 彈窗：確認交卷 ======================= -->
+<div class="modal-mask" id="modal-submit">
+  <div class="modal">
+    <div class="badge" aria-hidden="true">📄</div>
+    <h3 id="submit-title">確定要交卷嗎？</h3>
+    <p class="muted" style="margin:0" id="submit-text"></p>
+    <div class="row">
+      <button class="btn" id="btn-submit-no">再檢查一下</button>
+      <button class="btn primary" id="btn-submit-yes">確定交卷</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= 彈窗：確認 ======================= -->
+<div class="modal-mask" id="modal-confirm">
+  <div class="modal">
+    <div class="badge" aria-hidden="true">🗑️</div>
+    <h3 id="confirm-title">確定要清空錯題本嗎？</h3>
+    <div class="row">
+      <button class="btn" id="btn-confirm-no">取消</button>
+      <button class="btn primary" id="btn-confirm-yes">確定清空</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 圖示（表情符號） */
+const ICON = { check:'✅', play:'▶️', again:'🔄', back:'🏠', next:'➡️', trash:'🗑️', speaker:'🔊', book:'📒', dice:'🎲' };
+document.querySelectorAll('[data-icon]').forEach(e => e.insertAdjacentHTML('afterbegin', `<span class="emo">${ICON[e.dataset.icon]}</span>`));
+
+/* 儲存（只存在這台裝置的瀏覽器） */
+const K_BEST = 'gept.best', K_MISTAKE = 'gept.mistakes';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* 小工具 */
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function showScreen(n) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $('screen-' + n).classList.add('active'); window.scrollTo(0, 0); }
+function openModal(id) { $(id).classList.add('show'); }
+function closeModal(id) { $(id).classList.remove('show'); }
+function confetti(count = 70) {
+  const colors = ['#0ea5e9', '#ec4899', '#facc15', '#22c55e', '#8b5cf6'];
+  for (let i = 0; i < count; i++) {
+    const c = el('div', 'confetti');
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; c.style.animationDelay = (Math.random() * .4) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
+  }
+}
+function loadAllMistakes() { const a = store.get(K_MISTAKE, []); return Array.isArray(a) ? a : []; }
+/* 從「何嘉仁英文文法選擇題」搬過來：同一個網站網域下，之前寫過的英檢成績與錯題 */
+(function migrateFromGrammar() {
+  if (store.get('gept.migrated', false)) return;
+  const oldM = store.get('hessGrammar.mistakes', []), oldB = store.get('hessGrammar.best', {});
+  const ms = loadAllMistakes();
+  if (Array.isArray(oldM)) oldM.filter(m => m && m.course === 'GEPT' && !ms.some(x => x.key === m.key)).forEach(m => ms.push(m));
+  store.set(K_MISTAKE, ms);
+  const best = store.get(K_BEST, {});
+  Object.keys(oldB || {}).forEach(k => { if (/^GEPT-/.test(k) && best[k] == null) best[k] = oldB[k]; });
+  store.set(K_BEST, best);
+  store.set('gept.migrated', true);
+})();
+
+/* =============================================================
+   英檢模擬考（全民英檢初級）
+   ============================================================= */
+const ASSETS = {"L01": "audio/g1l/L01.mp3", "L02": "audio/g1l/L02.mp3", "L03": "audio/g1l/L03.mp3", "L04": "audio/g1l/L04.mp3", "L05": "audio/g1l/L05.mp3", "L06": "audio/g1l/L06.mp3", "L07": "audio/g1l/L07.mp3", "L08": "audio/g1l/L08.mp3", "L09": "audio/g1l/L09.mp3", "L10": "audio/g1l/L10.mp3", "L11": "audio/g1l/L11.mp3", "L12": "audio/g1l/L12.mp3", "L13": "audio/g1l/L13.mp3", "L14": "audio/g1l/L14.mp3", "L15": "audio/g1l/L15.mp3", "L16": "audio/g1l/L16.mp3", "L17": "audio/g1l/L17.mp3", "L18": "audio/g1l/L18.mp3", "L19": "audio/g1l/L19.mp3", "L20": "audio/g1l/L20.mp3", "L21": "audio/g1l/L21.mp3", "L22": "audio/g1l/L22.mp3", "L23": "audio/g1l/L23.mp3", "L24": "audio/g1l/L24.mp3", "L25": "audio/g1l/L25.mp3", "L26": "audio/g1l/L26.mp3", "L27": "audio/g1l/L27.mp3", "L28": "audio/g1l/L28.mp3", "L29": "audio/g1l/L29.mp3", "L30": "audio/g1l/L30.mp3", "P1": "img/g1l/P1.jpg", "P2": "img/g1l/P2.jpg", "P3": "img/g1l/P3.jpg", "P4": "img/g1l/P4.jpg"};
+const EXAMS = [ {
+  id: 'G1L', kind: 'listen', title: '第 1 回', sub: '聽力測驗', total: 30, time: '約 20 分鐘',
+  passages: {},
+  sections: [
+    { name: '第一部分：看圖辨義', short: '看圖辨義', prompt: '請看圖片，聽錄音裡的題目和選項，選出正確答案。', desc: '共 5 題。每題請看試題上的圖片，題目和三個選項只會用聽的，不會印出來。', items: [
+      { audio: 'L01', pic: 'P1', picLabel: 'Picture A', hideOpts: true, a: 1,
+        o: ['A boy who enjoys fast food.', 'An office worker who doesn’t eat meat.', 'A man who wants dinner and coffee.'],
+        script: ['For Question Number 1, please look at Picture A.', 'Who would most likely visit this restaurant?', 'A. A boy who enjoys fast food.', 'B. An office worker who doesn’t eat meat.', 'C. A man who wants dinner and coffee.'] },
+      { audio: 'L02', pic: 'P2', picLabel: 'Picture B', hideOpts: true, a: 2,
+        o: ['To ask people to be very careful.', 'To encourage people to get more exercise.', 'To tell people a machine is not working.'],
+        script: ['For Question Number 2, please look at Picture B.', 'What is the purpose of the sign?', 'A. To ask people to be very careful.', 'B. To encourage people to get more exercise.', 'C. To tell people a machine is not working.'] },
+      { audio: 'L03', pic: 'P3', picLabel: 'Picture C', hideOpts: true, a: 1,
+        o: ['She is picking some flowers.', 'She is watering the flowers.', 'She is washing her hands.'],
+        script: ['For Question Number 3, please look at Picture C.', 'What is the girl doing?', 'A. She is picking some flowers.', 'B. She is watering the flowers.', 'C. She is washing her hands.'] },
+      { audio: 'L04', pic: 'P4', picLabel: 'Picture D', hideOpts: true, a: 2,
+        o: ['Ted is looking for his raincoat.', 'Jenny’s hair is getting very wet.', 'Ted is playing in the rain.'],
+        script: ['For Questions Number 4 and 5, please look at Picture D.', 'What’s happening in the picture?', 'A. Ted is looking for his raincoat.', 'B. Jenny’s hair is getting very wet.', 'C. Ted is playing in the rain.'] },
+      { audio: 'L05', pic: 'P4', picLabel: 'Picture D', hideOpts: true, a: 1,
+        o: ['“Where did I leave my bag?”', '“Why didn’t I bring my umbrella?”', '“When will it start to rain?”'],
+        script: ['Please look at Picture D again. What is Eric most likely thinking?', 'A. “Where did I leave my bag?”', 'B. “Why didn’t I bring my umbrella?”', 'C. “When will it start to rain?”'] } ] },
+    { name: '第二部分：問答', short: '問答', prompt: '聽一句話，選出最適合的回應。', desc: '共 10 題。每題會聽到一個問句或直述句，請從試題上的三個選項中，選出最適合的回應。', items: [
+      { audio: 'L06', a: 2, o: ['I plan to stay four nights.', 'I’m staying at the Ritz Hotel.', 'I enjoyed it very much, thanks.'], script: ['I hope you had a pleasant stay with us, sir.'] },
+      { audio: 'L07', a: 1, o: ['Too bad I just missed it.', 'In about half an hour.', 'It’s not too far from here.'], script: ['When does the next train leave the station?'] },
+      { audio: 'L08', a: 0, o: ['Maybe you should see a doctor.', 'Yes, it is getting pretty late.', 'I’m glad to hear that.'], script: ['I haven’t been feeling very well lately.'] },
+      { audio: 'L09', a: 1, o: ['It really rained a lot.', 'I have no idea.', 'I don’t mind the rain.'], script: ['Do you think it will rain tomorrow?'] },
+      { audio: 'L10', a: 0, o: ['I had to work late.', 'Why don’t you keep it?', 'I haven’t seen him for years.'], script: ['Why did you keep me waiting for so long?'] },
+      { audio: 'L11', a: 2, o: ['I can’t seem to find it.', 'About a year ago.', 'At a department store.'], script: ['That’s a nice computer. Where did you buy it?'] },
+      { audio: 'L12', a: 1, o: ['I think it will be hard.', 'It wasn’t too bad.', 'I can’t tell you—that’s cheating.'], script: ['Did you think the test was easy?'] },
+      { audio: 'L13', a: 0, o: ['Sure. What time?', 'When does your flight arrive?', 'Thanks, that would be great!'], script: ['I wonder if you could take me to the airport on Sunday.'] },
+      { audio: 'L14', a: 1, o: ['I agree—it was great.', 'I thought it was fine.', 'I’m glad you liked it.'], script: ['Did you think that restaurant meal was very good?'] },
+      { audio: 'L15', a: 0, o: ['I’ll call him again later.', 'Hi, Robert. How are you?', 'What do you do for a living?'], script: ['I’m sorry, Robert isn’t in the office now. Would you like to leave a message?'] } ] },
+    { name: '第三部分：簡短對話', short: '簡短對話', prompt: '聽一段對話和一個問題，選出最適合的答案。', desc: '共 10 題。每題會聽到一段對話和一個問題，請從試題上的三個選項中，選出最適合的答案。', items: [
+      { audio: 'L16', a: 1, o: ['A customer.', 'A waiter.', 'A farmer.'], script: ['M: Good afternoon, ma’am. Would you like to hear about our specials?', 'W: No, thank you. I’ve already decided what to order: I’d like a chicken salad, please.', 'M: Sure thing. Would you like anything to drink?', 'W: Can I get an orange juice and a glass of water?', 'M: Coming right up.', 'Q: Who most likely is the man?'] },
+      { audio: 'L17', a: 2, o: ['Call a taxi.', 'Go for a walk.', 'Catch a bus.'], script: ['W: Excuse me. Do you know the way to the national museum?', 'M: Yes, but it’s quite far from here. It will take you around an hour to walk there.', 'W: Oh... What’s the best way to get there quickly?', 'M: You could take bus number 5A from that stop across the road.', 'W: OK, I’ll do that. Thanks for your help.', 'M: Sure.', 'Q: What will the woman most likely do next?'] },
+      { audio: 'L18', a: 1, o: ['Wait for a bigger size.', 'Choose another item.', 'Try on a smaller size.'], script: ['M: Hi. I really like this T-shirt, but I can’t find my size. Do you have it in a medium?', 'W: Currently, we only have that one in small. We’ll be getting some other sizes next week, though.', 'M: I don’t want to wait that long. I’ll just look at other designs and select a different one.', 'W: Sorry about that, sir.', 'Q: What does the man decide to do?'] },
+      { audio: 'L19', a: 0, o: ['He plans to travel alone.', 'He hopes to stay for one week.', 'He wants to have breakfast.'], script: ['W: Good evening, Hotel Ivy. How may I help you?', 'M: Hi. I’d like to book a room for one night on July 16th.', 'W: How many people will be staying?', 'M: Just me.', 'W: We have single rooms available for that night. Would you like to include breakfast?', 'M: No, just the room is fine, thank you.', 'Q: What do we learn about the man?'] },
+      { audio: 'L20', a: 1, o: ['In a dentist’s office.', 'In a doctor’s office.', 'In a restaurant.'], script: ['M: What seems to be the problem, Ms. Harrington?', 'W: I’ve had pains in my stomach for the last couple of days.', 'M: Have you eaten anything unusual recently?', 'W: No, just my regular diet.', 'M: OK. Please lie down over there, and I’ll take a look at you.', 'Q: Where is the woman?'] },
+      { audio: 'L21', a: 1, o: ['How to get to a library.', 'Where to work on a project.', 'Who to include on a team.'], script: ['W: The geography project sounds quite difficult. It will require a lot of work.', 'M: We should start right away, then. Do you want to come over to my place?', 'W: Your house is quite far from my home. Maybe we could go to a café.', 'M: Cafés tend to be noisy. How about the library? There are some rooms we could use on the fourth floor.', 'W: Let’s do that.', 'Q: What are the speakers mainly discussing?'] },
+      { audio: 'L22', a: 2, o: ['She can’t find her apartment.', 'She has lost her door keys.', 'She is holding heavy bags.'], script: ['M: Those bags look very heavy. Would you like me to help you carry them?', 'W: What a gentleman! Thank you, that’s very kind of you.', 'M: No problem at all. Are you taking them to your apartment?', 'W: Yes. It’s in this building, on the second floor.', 'M: OK, I’ll take them to your door.', 'Q: Why does the man offer to help the woman?'] },
+      { audio: 'L23', a: 2, o: ['She wants to try a different bank.', 'She has received poor service.', 'She is going to another country.'], script: ['W: Hi. I’d like to close my bank account, please.', 'M: Can I ask the reason why? We will match anything you have been offered by another bank.', 'W: It’s not that. I’m moving abroad with my husband, so I no longer require this account.', 'M: I understand. There are some forms that you will need to sign.', 'Q: Why does the woman want to close her account?'] },
+      { audio: 'L24', a: 0, o: ['Seeking information on the internet.', 'Checking the weather forecast again.', 'Going on a picnic in the mountains.'], script: ['M: What should we do this weekend?', 'W: How about we go hiking or go on a picnic?', 'M: I’m sorry to disappoint you, but the weather forecast says it’s going to rain.', 'W: Oh... Then we need some indoor activities.', 'M: Why don’t we go online and search for some ideas?', 'W: That sounds like a plan.', 'Q: What does the man suggest doing?'] },
+      { audio: 'L25', a: 1, o: ['On an airplane.', 'In an airport.', 'At a travel agency.'], script: ['W: Good morning, sir. Can I ask where you are traveling to today?', 'M: I’m going to Paris.', 'W: Can I see your passport, please?', 'M: Certainly. Here you go.', 'W: And how many bags will you be checking in?', 'M: I have one suitcase to check in.', 'Q: Where is the man?'] } ] },
+    { name: '第四部分：短文聽解', short: '短文聽解', prompt: '請看三張圖片，聽一段短文和問題，選出最適合的圖片。', desc: '共 5 題。每題試題上有三張圖片，請聽一段短文和一個問題，選出最適合的圖片。', items: [
+      { audio: 'L26', a: 1, optImgs: ['img/g1l/Q26A.jpg', 'img/g1l/Q26B.jpg', 'img/g1l/Q26C.jpg'], o: ['A', 'B', 'C'], script: ['For Question Number 26, please look at the three pictures.', 'Listen to a news report. Which animal has recently been born?', 'The city zoo is a very popular place right now, and it’s not hard to see why. The zoo’s oldest animal, Ellie the elephant, has just celebrated her 50th birthday. Also, Paula the panda has just had a cute baby panda. Congratulations, Paula! And Kelly the koala has arrived back at the zoo after spending three years in Australia.'] },
+      { audio: 'L27', a: 1, optImgs: ['img/g1l/Q27A.jpg', 'img/g1l/Q27B.jpg', 'img/g1l/Q27C.jpg'], o: ['A', 'B', 'C'], script: ['For Question Number 27, please look at the three pictures.', 'Lisa is leaving Kevin a voice message. What will Kevin do on Saturday night?', 'Hi, it’s Lisa. I want to remind you to take lots of water with you when you go hiking on Saturday morning. I don’t want you to be tired when we go for dinner with my parents on Saturday night. Don’t worry, though: dinner will be Dad’s treat! Also, let me know which movie you want to see on Sunday. Bye!'] },
+      { audio: 'L28', a: 2, optImgs: ['img/g1l/Q28A.jpg', 'img/g1l/Q28B.jpg', 'img/g1l/Q28C.jpg'], o: ['A', 'B', 'C'], script: ['For Question Number 28, please look at the three pictures.', 'A woman is talking about the job she wants to do. What does she want to be?', 'When I was at school, my teacher told me she found that I liked to help and care for other students. Now I’m choosing a career, I want to put that into practice. I admire people who join the police force, but I’m not able to do anything that dangerous. I think the best choice for me is to help people who have been hurt or are sick.'] },
+      { audio: 'L29', a: 1, optImgs: ['img/g1l/Q29A.jpg', 'img/g1l/Q29B.jpg', 'img/g1l/Q29C.jpg'], o: ['A', 'B', 'C'], script: ['For Question Number 29, please look at the three pictures.', 'A man is talking about a hotel. What does he plan to do next?', 'The hotel I’m staying at is really nice. It has lots of great things to do. This morning, I used the swimming pool, which was warm and quiet. Now, I’m going to do some more exercise in the gym. That way, I’ll be hungry in time for dinner. Tomorrow morning, I think I’ll use the games room for a couple of hours.'] },
+      { audio: 'L30', a: 0, optImgs: ['img/g1l/Q30A.jpg', 'img/g1l/Q30B.jpg', 'img/g1l/Q30C.jpg'], o: ['A', 'B', 'C'], script: ['For Question Number 30, please look at the three pictures.', 'Listen to a man talking. Which event will be held in the morning?', 'Tomorrow is going to be a busy day, children. Remember that it’s sports day, so bring your sports clothes to class. That will start at 9:00 a.m. Then, we’ve got the school fair, which will start at noon. And finally, at 4:00 p.m., the drama club will put on a play. I hope everyone is looking forward to it!'] } ] }
+  ]
+}, {
+  id: 'G1', title: '第 1 回', sub: '閱讀能力測驗', total: 30, time: '35 分鐘',
+  passages: {
+    p11: { kind: 'text', title: 'Questions 11–14', note: '註：city council 市議會', paras: [
+      'Everyone loves ice cream. This is especially true in Italy, (11) having ice cream late at night is a big part of the culture. However, in 2024, the city council of Milan tried to stop stores from (12) ice cream outdoors after midnight. They said that it encouraged people to make too much noise on the street. They hoped the plan would make the city (13) for the citizens of Milan. Many people didn\'t like it, though, (14) . The council was forced to back down. So, don\'t worry: When you visit Italy, you can still enjoy ice cream at any time of the day!' ] },
+    p15: { kind: 'text', title: 'Questions 15–18', note: '註：metric system 公制系統／imperial system 英制系統', paras: [
+      'These days, most people in most countries use the metric system. This is where you use centimeters, meters, and kilometers to measure things. However, you may (15) that television screens are still advertised in inches, which is a unit of measure from the imperial system. Perhaps you have a 40-inch, a 55-inch, or even a 65-inch TV at home, for example. (16) The (17) reason is that a lot of the first TV sets were made in the US and the UK, two countries which used the imperial system. When TVs started to be made and sold abroad, it was easier and simpler to continue (18) them in inches. Inches therefore became the industry standard.' ] },
+    p19: { kind: 'chat', title: 'Questions 19–21', msgs: [
+      ['Malcolm', '8:35 p.m.', 'Guess what I bought, Caitlyn.', 'l'],
+      ['Caitlyn', '8:36 p.m.', 'The new ZFone 12.', 'r'],
+      ['Malcolm', '8:36 p.m.', 'What? How did you know that I wanted it?!', 'l'],
+      ['Caitlyn', '8:37 p.m.', 'It\'s all you\'ve been talking about for weeks. I hope you\'re happy now that you\'ve finally got it.', 'r'],
+      ['Malcolm', '8:37 p.m.', 'Yeah, it\'s great. I love the camera the most. I\'m going to take such good photos when I go on vacation to Australia next month. I bet you wish you had one.', 'l'],
+      ['Caitlyn', '8:38 p.m.', 'Actually, I\'m happy to wait for the next model. I heard that the ZFone 13 will use even more advanced technology.', 'r'],
+      ['Malcolm', '8:39 p.m.', 'Cool. Maybe I should\'ve waited, too!', 'l'] ] },
+    p22: { kind: 'text', title: 'Questions 22–24', paras: [
+      'Sekhmet is a goddess from ancient Egypt. She is mainly connected to two very different things: war and healing. She is often shown carrying a long stick and with the head of a lioness—a female lion—to indicate that she is powerful. On top of her head there lies a sun disk, which has one or two snakes coming out of it. The sun disk links Sekhmet to her father, the sun god Ra. Ra would send Sekhmet out to punish his enemies. In one famous story, she almost destroys the whole human race. However, she is tricked into drinking a lot of red beer, which she thinks is blood, and ends up too drunk to do her job. Ancient Egyptian festivals to celebrate Sekhmet therefore included a lot of alcohol, as well as dancing and music, to mark this time. Today, statues of Sekhmet can be found in museums around the world, which indicates that she was a very important goddess in ancient Egypt.' ] },
+    p25: { kind: 'mail', title: 'Questions 25–27',
+      mail: { from: 'portia.allsopp@maximini-advertising.com', to: 'all-managers@maximini-advertising.com', subject: 'Tuesday\'s Meetings',
+        body: ['Hi All,',
+          'I would like to remind you about the meetings that will be held on Tuesday of next week. The manager of each department has been invited to attend so that we can organize our plan for dealing with our newest client. All meetings will take place in room 301. Please see below for the details:',
+          '<table class="sched"><tr><td>Alan Jones</td><td>10:00–11:00</td></tr><tr><td>Claire Brown</td><td>11:00–12:00</td></tr><tr><td>Gemma Smith</td><td>14:00–15:00</td></tr><tr><td>Teddy Turner</td><td>15:00–16:00</td></tr></table>',
+          'Please make sure that you arrive on time and bring any important material with you.',
+          'Thank you in advance.',
+          'Portia Allsopp<br>Account Director<br>Maximini Advertising'] },
+      notice: { title: 'IMPORTANT NOTICE!', body: 'Please note that meeting room 301, which is opposite the restrooms, will be closed for cleaning for one hour this afternoon, Tuesday, July 30, from 2:00 p.m. to 3:00 p.m. We suggest that anyone who is planning to hold a meeting during this time should use room 302. This room is next to the restrooms and across from the tea room. We are sorry for any inconvenience this may cause and thank you for your patience.', sign: '– The Cleaning Team<br>– Maximini Advertising' } },
+    p28: { kind: 'text', title: 'Questions 28–30', paras: [
+      'An emergency is something serious or dangerous, such as an accident or a crime, that happens suddenly and requires a fast response. When we see or are involved in an emergency, we should call an emergency telephone number. In Taiwan, that number is 110 or 119, while in the US, it is 911. It was in the UK, though, that the world\'s first emergency number was introduced. This happened in June 1937. It followed the deaths of five people in a house fire, during which a neighbor found it difficult to reach the fire station. The number 999 was chosen because it is easy to remember and can be dialed quickly. At first, it could only be called in one part of London, but the system was introduced across the capital and in other major cities over the next ten years. However, it wasn\'t until 1976 that it reached every corner of the UK. Today, there are more than 500,000 999 calls in the country every week.' ] }
+  },
+  sections: [
+    { name: '第一部分：詞彙', short: '詞彙', desc: '共 10 題，每個題目裡有一個空格。請從四個選項中選出一個最適合題意的字或詞作答。', items: [
+      { q: 'Eve had a hard time ______ which dress to wear to the party.', o: ['repeating', 'following', 'hiring', 'choosing'], a: 3 },
+      { q: 'The southern ______ of the United States is hotter than the northern area.', o: ['advantage', 'region', 'range', 'quarter'], a: 1 },
+      { q: 'Lucy doesn\'t think it is ______ to wear makeup, so she doesn\'t use it.', o: ['natural', 'instant', 'recent', 'windy'], a: 0 },
+      { q: 'At the end of the ______, the judge said the man was guilty of stealing money.', o: ['soap', 'winner', 'trial', 'choice'], a: 2 },
+      { q: 'Tony said that Freda can use his car ______ she is careful with it.', o: ['in advance', 'by accident', 'on and off', 'as long as'], a: 3 },
+      { q: 'Helen looked at her ticket to see what time she needed to ______ the airplane.', o: ['earn', 'borrow', 'board', 'inspire'], a: 2 },
+      { q: 'Josh thought the movie was ______, so he hated it.', o: ['under control', 'not good at all', 'no doubt', 'every now and then'], a: 1 },
+      { q: 'Terri knows she needs to find the ______ of the problem in order to solve it.', o: ['melon', 'basket', 'secretary', 'source'], a: 3 },
+      { q: 'Gloria woke up late; ______, she missed the bus and was late for school.', o: ['altogether', 'however', 'therefore', 'neither'], a: 2 },
+      { q: 'The money is used to ______ people who don\'t have enough food.', o: ['fit', 'nod', 'aid', 'pin'], a: 2 } ] },
+    { name: '第二部分：段落填空', short: '段落填空', desc: '共 8 題，包括二個段落，每個段落各含四個空格。每格均有四個選項，請依照文意選出最適合的答案。', items: [
+      { p: 'p11', o: ['that', 'which', 'who', 'where'], a: 3 },
+      { p: 'p11', o: ['covering', 'waving', 'serving', 'raising'], a: 2 },
+      { p: 'p11', o: ['more peaceful', 'most peaceful', 'less peaceful', 'least peaceful'], a: 0 },
+      { p: 'p11', o: ['and wanted the new flavor to be sold all of the time', 'and complained that the council was going to ruin a great Italian tradition', 'and asked the owner of the ice cream store to close earlier', 'and told the tourists to put their trash in the garbage cans'], a: 1 },
+      { p: 'p15', o: ['be noticed', 'be noticing', 'have noticed', 'have been noticed'], a: 2 },
+      { p: 'p15', o: ['But, where did the idea for the imperial system come from?', 'So, which size of television is suitable for your living room?', 'But, when was the first TV set released in that country?', 'So, why are items such as televisions measured like this?'], a: 3 },
+      { p: 'p15', o: ['absent', 'main', 'local', 'former'], a: 1 },
+      { p: 'p15', o: ['describe', 'described', 'describing', 'to describing'], a: 2 } ] },
+    { name: '第三部分：閱讀理解', short: '閱讀理解', desc: '共 12 題，包括 4 個題組，每個題組含 1 至 2 篇短文，與數個相關的四選一的選擇題。', items: [
+      { p: 'p19', q: 'How did Caitlyn know what Malcolm had purchased?', o: ['She went shopping with him.', 'He had discussed it a lot.', 'Another friend told her.', 'He posted about it online.'], a: 1 },
+      { p: 'p19', q: 'What does Malcolm like best about his new phone?', o: ['Its social media features', 'Its function for planning trips', 'Its ability to take good photographs', 'Its excellent world map feature'], a: 2 },
+      { p: 'p19', q: 'Why won\'t Caitlyn buy the same phone as Malcolm\'s?', o: ['She wants to use Malcolm\'s phone.', 'She doesn\'t have enough money.', 'She already has a really good phone.', 'She wants to wait for a better one.'], a: 3 },
+      { p: 'p22', q: 'Which picture most likely shows Sekhmet?', optImgs: ['img/g1r/Q22A.jpg', 'img/g1r/Q22B.jpg', 'img/g1r/Q22C.jpg', 'img/g1r/Q22D.jpg'],
+        o: ['A', 'B', 'C', 'D'], a: 0 },
+      { p: 'p22', q: 'What do we learn about Sekhmet from the article?', o: ['She is the goddess of music and dancing.', 'She is linked with both fighting and healing.', 'She wasn\'t considered important by ancient Egyptians.', 'She didn\'t know who her mother and father were.'], a: 1 },
+      { p: 'p22', q: 'Why is red beer mentioned in the article?', o: ['Sekhmet tried to stop the sale of red beer.', 'Sekhmet is the goddess of alcohol.', 'Sekhmet was fooled into drinking lots of it.', 'Sekhmet is often shown on Egyptian beer bottles.'], a: 2 },
+      { p: 'p25', q: 'What is the purpose of the email?', o: ['To change the day for a regular meeting', 'To invite some new workers to a meeting', 'To remind managers about meeting times', 'To cancel some meetings that were planned'], a: 2 },
+      { p: 'p25', q: 'Whose meeting will need to move to a different room?', o: ['Alan Jones', 'Claire Brown', 'Gemma Smith', 'Teddy Turner'], a: 2 },
+      { p: 'p25', q: 'Where is meeting room 302?', figure: 'img/g1r/Q27.jpg', o: ['A', 'B', 'C', 'D'], a: 2 },
+      { p: 'p28', q: 'Which would be the best title for the article?', o: ['A Look into Taiwan\'s Emergency Numbers', 'A Major Reason to Call 911 in an Emergency', 'The World\'s First Emergency Phone Number', 'The Most Common Emergencies on the Planet'], a: 2 },
+      { p: 'p28', q: 'What information is NOT included in the article?', o: ['What the emergency number in America is', 'Why 999 was selected as the UK\'s number', 'Where in the UK 999 was first introduced', 'What the first emergency call was about'], a: 3 },
+      { p: 'p28', q: 'According to the article, what happened during the 1970s?', o: ['Taiwan\'s emergency numbers were introduced.', 'A fire killed five people in a house in the UK.', 'People across the UK were able to dial 999.', 'An emergency number was introduced in London.'], a: 2 } ] }
+  ]
+}, {
+  id: 'G2', title: '第 2 回', sub: '閱讀能力測驗', total: 30, time: '35 分鐘',
+  passages: {
+    p11: { kind: 'text', title: 'Questions 11–14', note: '單字補充：extreme 極端的／turbulence 亂流', paras: [
+      'Passengers on board a Singapore Airlines flight from London to Singapore had a horrible experience in May 2024. (11) ten hours into the flight, the height of the plane suddenly dropped more than 50 meters in less than five seconds. This meant that everyone who was not wearing a seat belt was (12) into the air. Many people hit their heads on the ceiling (13) . A 73-year-old British man sadly had a heart attack and died. The cause of the plane’s sudden fall was something called “extreme turbulence.” This is when there are strong, sudden air movements in the sky. (14) this sounds scary, it should be remembered that events such as these are very rare. Flying is still one of the safest forms of travel.' ] },
+    p15: { kind: 'text', title: 'Questions 15–18', note: '單字補充：district 區', paras: [
+      'The outsides of most older apartment buildings in Taiwan tend to be quite gray and dull. That is definitely not the case in Weiwuying Street Art Village in the Lingya district of Kaohsiung. (15) This first appeared in 2016 (16) the Kaohsiung Lingya Street Art Festival. (17) this festival, artists from all over the world came to make the buildings in the area look brighter. Now, there is everything from money and books to birds and fish on the walls. New street art is (18) all the time. So, there is always something different to see and take photos of in this interesting part of Kaohsiung.' ] },
+    p19: { kind: 'html', title: 'Questions 19–21',
+      html: '<div class="web"><div class="url">🔒 www.great-money-advice.com</div><div class="wbody"><h5>How to Make Your Money Go Further!</h5><ol>' +
+        '<li>Create a budget and stick to it by tracking what you spend every week.</li>' +
+        '<li>Don’t join a gym to get fit—go to the park and exercise for free.</li>' +
+        '<li>Think about whether you need all those TV streaming services—maybe one of them is enough.</li>' +
+        '<li>Don’t just go to the same supermarket every week—compare prices at different ones and seek out the cheapest items.</li>' +
+        '<li>Plan meals in advance so you know exactly what you need to buy.</li>' +
+        '<li>Don’t waste money on gas if you can walk or go by bus or train instead.</li></ol></div></div>',
+      text: 'www.great-money-advice.com\nHow to Make Your Money Go Further!\n1. Create a budget and stick to it by tracking what you spend every week.\n2. Don’t join a gym to get fit—go to the park and exercise for free.\n3. Think about whether you need all those TV streaming services—maybe one of them is enough.\n4. Don’t just go to the same supermarket every week—compare prices at different ones and seek out the cheapest items.\n5. Plan meals in advance so you know exactly what you need to buy.\n6. Don’t waste money on gas if you can walk or go by bus or train instead.' },
+    p22: { kind: 'html', title: 'Questions 22–24',
+      html: '<div class="menu"><h5>🍰 Debra’s Delicious Desserts Menu</h5><table><tr><th>Cake Name</th><th>Description</th><th>Price</th></tr>' +
+        '<tr><td>Celebration Cake</td><td>A strawberry and cream cake with fruit on top</td><td>NT$800</td></tr>' +
+        '<tr><td>Happiness Cake</td><td>A fruit and nut cake with many different layers</td><td>NT$1,000</td></tr>' +
+        '<tr><td>Party Cake</td><td>A carrot cake with lots of carrot icing on top</td><td>NT$1,200</td></tr>' +
+        '<tr><td>Pleasure Cake</td><td>A chocolate cake with cream and dark chocolate</td><td>NT$1,400</td></tr></table>' +
+        '<p class="small">Delivery is NT$100 for each cake.<br>If you order 5 or more cakes, delivery is FREE!</p></div>' +
+        '<div class="review"><h5>Debra’s Delicious Desserts Customer Reviews</h5><p>⭐⭐⭐ I have ordered cakes several times from this store and have always been impressed with the quality and service. However, this time they delivered the wrong cake. I had ordered the Celebration Cake, which is my family’s favorite, but I received the Party Cake. This was delicious and is actually a more expensive cake. My family and I were still disappointed not to be able to enjoy the one we wanted, though. I would advise the workers at the store to check the orders more carefully before they are sent to the customers.</p><p class="sign">—Brad Jennings</p></div>',
+      text: 'Debra’s Delicious Desserts Menu\nCelebration Cake – A strawberry and cream cake with fruit on top – NT$800\nHappiness Cake – A fruit and nut cake with many different layers – NT$1,000\nParty Cake – A carrot cake with lots of carrot icing on top – NT$1,200\nPleasure Cake – A chocolate cake with cream and dark chocolate – NT$1,400\nDelivery is NT$100 for each cake. If you order 5 or more cakes, delivery is FREE!\n\nCustomer Review: I have ordered cakes several times from this store and have always been impressed with the quality and service. However, this time they delivered the wrong cake. I had ordered the Celebration Cake, which is my family’s favorite, but I received the Party Cake. This was delicious and is actually a more expensive cake. My family and I were still disappointed not to be able to enjoy the one we wanted, though. I would advise the workers at the store to check the orders more carefully before they are sent to the customers. —Brad Jennings' },
+    p25: { kind: 'text', title: 'Questions 25–27', paras: [
+      'In many parts of the world, it is common to hear the sound of crickets on warm summer evenings. These insects have big eyes, long bodies, powerful legs, and two sets of wings. It is their wings that they use to produce sound. They move their front wings forward and backward, causing one to rub against the other and creating a sound known as a “chirp.” Only male crickets make these chirps, and the main reason they do so is to attract female crickets. However, they may also make them to warn other crickets about dangers. Different species of crickets produce different types of sounds, but species is not the only thing that affects the sounds. The temperature can affect them, too. When the weather is hotter, crickets make faster, higher sounds; when the weather is colder, they make slower, lower sounds. It is even possible to roughly work out the temperature by counting a cricket’s chirps. You can get to this figure in °F by adding 40 to the number of times a cricket chirps in 15 seconds.' ] },
+    p28: { kind: 'text', title: 'Questions 28–30', paras: [
+      'When Queen Elizabeth II of the United Kingdom passed away in 2022, her son Charles became king. He is known as King Charles III. This of course means that there were two other kings called Charles before him. The first one, Charles I, was king from 1625 to 1649. He believed strongly that kings were born to rule, and this caused a lot of conflict with the government at the time. It led to a civil war, which is a conflict between two groups of people from the same country. After Charles I was killed in 1649, there was no king or queen of England until 1660. That year, his son became King Charles II. There were religious problems during his time as king, and there were also huge events such as the Great Fire of London in 1666. However, overall, the period was calm compared to the civil war years. Charles II passed away in 1685. It would be more than 300 years before another Charles became king.' ] }
+  },
+  sections: [
+    { name: '第一部分：詞彙', short: '詞彙', desc: '共 10 題，每個題目裡有一個空格。請從四個選項中選出一個最適合題意的字或詞作答。', items: [
+      { q: 'The customer asked the waiter to bring her another ______ so she could wipe her hands.', o: ['pattern', 'carpet', 'napkin', 'screen'], a: 2 },
+      { q: 'Roger called Tim to ______ that the meeting would happen on July 10.', o: ['contain', 'confirm', 'consider', 'continue'], a: 1 },
+      { q: 'The mother told her young son to ______ and not cause trouble in the store.', o: ['pass out', 'behave himself', 'tear down', 'fall behind'], a: 1 },
+      { q: 'One of the most important ______ of success is hard work.', o: ['elements', 'moments', 'documents', 'apartments'], a: 0 },
+      { q: 'The hotel is in a ______ location near many shops and restaurants.', o: ['heavy', 'central', 'quick', 'painful'], a: 1 },
+      { q: 'When you ______ Taipei to Taitung, you will find that Taitung is a much cheaper place to live.', o: ['receive', 'arrange', 'exercise', 'compare'], a: 3 },
+      { q: 'Renée was taking a nap, so Arnold didn’t want to ______ her while she was sleeping.', o: ['bother', 'throw', 'cheat', 'cough'], a: 0 },
+      { q: 'Iris said she would ______ go to the beach but she wasn’t sure yet.', o: ['simply', 'carefully', 'loudly', 'probably'], a: 3 },
+      { q: 'Arlene didn’t think she would have the ______ to jump out of an airplane.', o: ['spelling', 'courage', 'homework', 'culture'], a: 1 },
+      { q: 'Raul quit his job last week, and now he is ______ a new one.', o: ['hiding', 'packing', 'seeking', 'blocking'], a: 2 } ] },
+    { name: '第二部分：段落填空', short: '段落填空', desc: '共 8 題，包括二個段落，每個段落各含四個空格。每格均有四個選項，請依照文意選出最適合的答案。', items: [
+      { p: 'p11', o: ['Through', 'Around', 'Along', 'Once'], a: 1 },
+      { p: 'p11', o: ['throw', 'threw', 'thrown', 'throwing'], a: 2 },
+      { p: 'p11', o: ['but thankfully no passengers passed away', 'and complained about the meals that were served', 'yet no one knows what caused the plane crash', 'and received injuries to their heads and necks'], a: 3 },
+      { p: 'p11', o: ['While', 'Before', 'Until', 'However'], a: 0 },
+      { p: 'p15', o: ['There are many reasons to visit this part of the city.', 'In this area, apartment prices are higher than average.', 'Here, the buildings are covered in colorful street art.', 'It takes an hour to reach the district from the station.'], a: 2 },
+      { p: 'p15', o: ['next to', 'thanks to', 'instead of', 'in addition to'], a: 1 },
+      { p: 'p15', o: ['During', 'Including', 'Without', 'Beside'], a: 0 },
+      { p: 'p15', o: ['flown', 'sold', 'aimed', 'added'], a: 3 } ] },
+    { name: '第三部分：閱讀理解', short: '閱讀理解', desc: '共 12 題，包括 4 個題組，每個題組含 1 至 2 篇短文，與數個相關的四選一的選擇題。', items: [
+      { p: 'p19', q: 'Who would most likely be interested in the internet site?', o: ['Someone who wants to set up their own business', 'Someone who wants to buy cheap birthday presents', 'Someone who wants to borrow money from a bank', 'Someone who wants to spend less in their daily life'], a: 3 },
+      { p: 'p19', q: 'What is NOT mentioned on the internet site?', o: ['Exercise', 'Free time', 'Eating out', 'Travel'], a: 2 },
+      { p: 'p19', q: 'How does the site suggest that people save money at the supermarket?', o: ['By ordering items online', 'By shopping in different stores', 'By going only once a week', 'By shopping late at night'], a: 1 },
+      { p: 'p22', q: 'What is true about Debra’s Delicious Desserts?', o: ['It does not charge any delivery fees for its cakes.', 'All of its cakes cost much more than NT$1,000.', 'Its cake names do not tell us what is inside the cakes.', 'All of its desserts include different kinds of fruit.'], a: 2 },
+      { p: 'p22', q: 'Which cake did Mr. Jennings receive?', optImgs: ['img/g2r/Q23A.jpg', 'img/g2r/Q23B.jpg', 'img/g2r/Q23C.jpg', 'img/g2r/Q23D.jpg'], o: ['A', 'B', 'C', 'D'], a: 2 },
+      { p: 'p22', q: 'What do we learn about Mr. Jennings?', o: ['He is married with two children.', 'He has bought cakes from the shop before.', 'He was celebrating a big birthday.', 'He will never shop at the store again.'], a: 1 },
+      { p: 'p25', q: 'Which part of its body does a cricket use to produce sound?', figure: 'img/g2r/Q25.jpg', o: ['A', 'B', 'C', 'D'], a: 2 },
+      { p: 'p25', q: 'What is NOT true about crickets?', o: ['They have only one pair of wings.', 'They chirp to appeal to female crickets.', 'They are harder to hear in the cold.', 'They have fairly strong legs.'], a: 0 },
+      { p: 'p25', q: 'Based on the article, why might you count a cricket’s chirps?', o: ['To learn if the cricket is male or female', 'To discover whether it might rain soon', 'To find out how far away the cricket is', 'To work out how hot the weather is'], a: 3 },
+      { p: 'p28', q: 'What is the main purpose of the article?', o: ['To express sadness at the death of Queen Elizabeth II', 'To look at some kings who shared the same name', 'To find out how and why King Charles I was killed', 'To learn what King Charles III might have to deal with'], a: 1 },
+      { p: 'p28', q: 'When did Charles II become king?', o: ['Around a century after his father was king', 'As soon as his father was killed', 'About ten years after his father died', 'Three hundred years after his father died'], a: 2 },
+      { p: 'p28', q: 'Why is the Great Fire of London mentioned in the article?', o: ['It happened at a time when there was no king.', 'It caused some religious problems in England.', 'It led directly to the death of King Charles II.', 'It was a major event when Charles II was king.'], a: 3 } ] }
+  ]
+} ];
+EXAMS.forEach(X => {
+  X.items = []; let n = 0;
+  X.sections.forEach((s, si) => s.items.forEach(it => { n++; Object.assign(it, { n, si, X }); X.items.push(it); }));
+  if (X.kind === 'listen') X.items.forEach(it => {
+    const s = it.script || [];
+    it.lq = (s.find(l => /^Q:/.test(l)) || (it.si === 0 ? s.find(l => /\?$/.test(l) && !/^[ABC]\./.test(l)) : it.si === 1 ? s[0] : s[1]) || '').replace(/^Q:\s*/, '');
+  });
+});
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function fmtTime(sec) { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60), s = sec % 60; return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; }
+function blankHTML(s) { return esc(s).replace(/_{2,}/g, '<span class="blank">＿</span>'); }
+
+/* ---------- 錯題（英檢） ---------- */
+const gKey = it => `GEPT|${it.X.id}|${it.n}`;
+function geptMistakes() { return loadAllMistakes().filter(m => m.course === 'GEPT'); }
+function recordGept(it, chosen) {
+  const list = loadAllMistakes(); let m = list.find(x => x.key === gKey(it));
+  if (!m) { m = { key: gKey(it), course: 'GEPT', ex: it.X.id, n: it.n, count: 0 }; list.push(m); }
+  m.count++; m.yours = chosen < 0 ? '（沒有作答）' : ((it.optImgs || it.figure) ? `圖 ${LETTERS[chosen]}` : `${LETTERS[chosen]}. ${it.o[chosen]}`); m.last = Date.now();
+  store.set(K_MISTAKE, list);
+}
+function removeGept(it) { store.set(K_MISTAKE, loadAllMistakes().filter(x => x.key !== gKey(it))); }
+function itemOf(m) { const X = EXAMS.find(e => e.id === m.ex); return X && X.items.find(i => i.n === m.n); }
+
+/* ---------- 首頁：模擬考列表 ---------- */
+function renderExamList() {
+  const best = store.get(K_BEST, {});
+  const box = $('exam-list'); box.innerHTML = '';
+  [...EXAMS].sort((a, b) => a.id.slice(0, 2).localeCompare(b.id.slice(0, 2)) || (b.kind === 'listen') - (a.kind === 'listen')).forEach(X => {
+    const b = el('button', 'exam-card');
+    b.append(el('b', null, (X.kind === 'listen' ? '🎧 ' : '📝 ') + X.title), el('small', null, `${X.sub}・${X.items.length} 題`));
+    const k = 'GEPT-' + X.id;
+    if (best[k] != null) b.append(el('span', 'best', `⭐ 最佳 ${best[k]}/${X.items.length}` + (best[k + '-t'] ? `・${fmtTime(best[k + '-t'])}` : '')));
+    b.onclick = () => askMode(X);
+    box.appendChild(b);
+  });
+}
+
+/* ---------- 選模式 ---------- */
+let pendingExam = null;
+function askMode(X) {
+  pendingExam = X;
+  $('mode-title').textContent = `${X.title} ${X.sub}`;
+  $('mode-sub').textContent = `共 ${X.items.length} 題（正式考試 ${X.time}，這裡只計算花了多久）` + (X.kind === 'listen' ? '。考試模式每題錄音只能播一次（錄音本身會念兩遍），練習模式可以重聽。' : '');
+  openModal('modal-mode');
+}
+$('btn-mode-practice').onclick = () => { closeModal('modal-mode'); startExam(pendingExam.items, pendingExam, 'practice', 'exam'); };
+$('btn-mode-exam').onclick = () => { closeModal('modal-mode'); startExam(pendingExam.items, pendingExam, 'exam', 'exam'); };
+$('btn-mode-cancel').onclick = () => closeModal('modal-mode');
+
+/* ---------- 作答 ---------- */
+const player = document.createElement('audio');
+player.setAttribute('playsinline', ''); player.setAttribute('webkit-playsinline', ''); player.preload = 'auto';
+document.body.appendChild(player);
+let playingIdx = -1, audioUnlocked = false, audioErr = '';
+const blobCache = {};
+function assetURL(k) {
+  if (blobCache[k]) return blobCache[k];
+  const d = ASSETS[k];
+  if (!/^data:/.test(d)) return d;   // 一般檔案路徑（audio/…、img/…）直接用
+  try {
+    const i = d.indexOf(','), mime = d.slice(5, d.indexOf(';')), bin = atob(d.slice(i + 1));
+    const u = new Uint8Array(bin.length); for (let j = 0; j < bin.length; j++) u[j] = bin.charCodeAt(j);
+    return blobCache[k] = URL.createObjectURL(new Blob([u], { type: mime }));
+  } catch (e) { return blobCache[k] = d; }
+}
+function startSrc(k) { audioErr = ''; player.src = assetURL(k); try { player.load(); } catch (e) {} return player.play(); }
+player.addEventListener('playing', () => { audioUnlocked = true; audioErr = ''; updatePlayUI(); });
+player.addEventListener('error', () => { const c = player.error ? player.error.code : '?'; audioErr = `錄音載入失敗（代碼 ${c}），請重新整理頁面再試。`; playingIdx = -1; updatePlayUI(); });
+function stopAudio() { try { player.pause(); } catch (e) {} playingIdx = -1; updatePlayUI(); }
+function playItem(fromClick) {
+  const k = ex.i, it = ex.items[k]; if (!it || !it.audio) return;
+  if (playingIdx === k && !player.paused) { if (ex.mode !== 'exam') player.pause(); updatePlayUI(); return; }
+  if (playingIdx === k && player.paused && !player.ended && player.currentTime > 0) { player.play().catch(() => {}); return; }
+  if (ex.mode === 'exam' && (ex.plays[k] || 0) >= 1) return;
+  playingIdx = k; ex.plays[k] = (ex.plays[k] || 0) + 1;
+  const p = startSrc(it.audio);
+  if (p && p.catch) p.catch(e => { ex.plays[k] = Math.max(0, ex.plays[k] - 1); playingIdx = -1;
+    if (fromClick) audioErr = `沒有辦法播放（${e && e.name || '錯誤'}）。請確認音量已開、沒有靜音，再按一次。`;
+    updatePlayUI(); });
+  updatePlayUI();
+}
+function updatePlayUI() {
+  const b = $('btn-play'); if (!b) return;
+  const k = ex.i, on = playingIdx === k && !player.paused && !player.ended, n = ex.plays[k] || 0;
+  const examLock = ex.mode === 'exam';
+  if (on) { b.textContent = examLock ? '🔊 播放中…' : '⏸ 暫停'; b.disabled = examLock; }
+  else if (examLock && n >= 1 && !(playingIdx === k && player.paused && !player.ended && player.currentTime > 0)) { b.textContent = '✔️ 已播放完畢'; b.disabled = true; }
+  else if (playingIdx === k && player.paused && !player.ended && player.currentTime > 0) { b.textContent = '▶️ 繼續播放'; b.disabled = false; }
+  else { b.textContent = n ? '🔁 再聽一次' : '▶️ 播放錄音'; b.disabled = false; }
+  const pr = $('a-prog'); if (pr) pr.style.width = (playingIdx === k && player.duration) ? (player.currentTime / player.duration * 100) + '%' : (n && !on ? '100%' : '0%');
+  const nt = $('a-note'); if (nt) { nt.textContent = audioErr || (examLock ? '考試模式：每題只能播一次（錄音會念兩遍）' : '練習模式：可以暫停、重聽'); nt.style.color = audioErr ? 'var(--red500)' : ''; nt.style.fontWeight = audioErr ? '700' : ''; }
+}
+['timeupdate', 'play', 'pause', 'ended'].forEach(ev => player.addEventListener(ev, updatePlayUI));
+function playAsset(key) { stopAudio(); playingIdx = -2; const p = startSrc(key); if (p && p.catch) p.catch(() => {}); }
+
+const ex = { items: [], X: null, i: 0, ans: [], mode: 'practice', source: 'exam', start: 0, elapsed: 0, timer: null, title: '' };
+function startExam(items, X, mode, source) {
+  Object.assign(ex, { items: items.slice(), X, i: 0, ans: new Array(items.length).fill(null), plays: [], mode, source,
+    title: source === 'mistakes' ? '英檢錯題練習' : `${X.title} ${X.sub}`, start: Date.now(), elapsed: 0 });
+  $('exam-name').textContent = ex.title;
+  startTimer();
+  showScreen('exam');
+  renderExam();
+}
+function startTimer() {
+  clearInterval(ex.timer);
+  const tick = () => { ex.elapsed = (Date.now() - ex.start) / 1000; $('exam-timer').textContent = '⏱ ' + fmtTime(ex.elapsed); };
+  tick(); ex.timer = setInterval(tick, 1000);
+}
+function stopTimer() { clearInterval(ex.timer); ex.timer = null; ex.elapsed = (Date.now() - ex.start) / 1000; }
+
+function renderPassage(P, it) {
+  const box = $('passage');
+  let h = `<h4>${esc(P.title)}</h4>`;
+  if (P.kind === 'text') {
+    P.paras.forEach(p => {
+      h += '<p>' + esc(p).replace(/\((\d{1,2})\)/g, (m, d) => {
+        const n = +d, idx = ex.items.findIndex(x => x.n === n && x.X === it.X);
+        const show = ex.mode !== 'exam' && idx >= 0 && ex.ans[idx] != null;
+        if (n === it.n && !show) return `<span class="pn cur">${d}</span>`;
+        if (show) return `<span class="pn fill">(${d}) ${esc(ex.items[idx].o[ex.items[idx].a])}</span>`;
+        return `<span class="pn${n === it.n ? ' cur' : ''}">${d}</span>`;
+      }) + '</p>';
+    });
+    if (P.note) h += `<p class="note">${esc(P.note)}</p>`;
+  } else if (P.kind === 'chat') {
+    h += '<div class="chat">' + P.msgs.map(([w, t, s, side]) => `<div class="msg ${side}"><span class="who">${esc(w)}・${esc(t)}</span><span class="bub">${esc(s)}</span></div>`).join('') + '</div>';
+  } else if (P.kind === 'html') {
+    h += P.html;
+  } else if (P.kind === 'mail') {
+    const M = P.mail;
+    h += `<div class="mail"><div class="hd"><b>From:</b> ${esc(M.from)}<br><b>To:</b> ${esc(M.to)}<br><b>Subject:</b> ${esc(M.subject)}</div><div class="bd">${M.body.map(x => x.startsWith('<table') ? x : `<p>${x}</p>`).join('')}</div></div>`;
+    h += `<div class="notice"><b>${esc(P.notice.title)}</b>${esc(P.notice.body)}<p style="margin:6px 0 0;text-align:right">${P.notice.sign}</p></div>`;
+  }
+  box.innerHTML = h;
+}
+
+function mapSVG() {
+  const room = (x, y, label, icon) => `<rect x="${x}" y="${y}" width="104" height="66" rx="12" fill="${icon ? '#e0f2fe' : '#fff7ed'}" stroke="${icon ? '#7dd3fc' : '#fdba74'}" stroke-width="3"/>` +
+    `<text x="${x + 52}" y="${y + 44}" text-anchor="middle" font-size="${icon ? 30 : 30}" font-weight="700" fill="${icon ? '#0369a1' : '#9a3412'}" font-family="Fredoka,system-ui">${label}</text>`;
+  return `<svg class="map" viewBox="0 0 360 250" role="img" aria-label="平面圖">
+    ${room(12, 12, 'A')}${room(128, 12, '🚻', 1)}${room(244, 12, 'C')}
+    <rect x="12" y="88" width="336" height="44" rx="10" fill="#f1f5f9"/>
+    <text x="180" y="116" text-anchor="middle" font-size="15" fill="#64748b" font-weight="700" font-family="Noto Sans TC,system-ui">走道 Hallway</text>
+    ${room(12, 150, 'B')}${room(128, 150, '☕', 1)}${room(244, 150, 'D')}
+    <text x="180" y="242" text-anchor="middle" font-size="13" fill="#64748b" font-family="Noto Sans TC,system-ui">🚻 洗手間　☕ 茶水間</text>
+  </svg>`;
+}
+
+function renderExam() {
+  const it = ex.items[ex.i], X = it.X, sec = X.sections[it.si];
+  const isL = X.kind === 'listen';
+  if (playingIdx !== ex.i && playingIdx !== -1) stopAudio();
+  const answered = ex.ans[ex.i] != null;
+  const reveal = ex.mode === 'review' || (ex.mode === 'practice' && answered);
+  $('exam-mode').textContent = { practice: '✏️ 練習模式', exam: '⏱ 考試模式', review: '📖 看詳解' }[ex.mode];
+  $('exam-timer').hidden = ex.mode === 'review';
+  $('sec-name').textContent = sec.name;
+  $('sec-desc').textContent = sec.desc;
+
+  // 題號導覽（依大題分組）
+  const nav = $('qnav'); nav.innerHTML = '';
+  let grp = null, lastKey = null;
+  ex.items.forEach((x, k) => {
+    const key = x.X.id + x.si;
+    if (key !== lastKey) { grp = el('div', 'grp'); grp.append(el('span', null, x.X.sections[x.si].short)); nav.appendChild(grp); lastKey = key; }
+    const a = ex.ans[k];
+    let cls = '';
+    if (a != null) cls = (ex.mode === 'exam') ? 'done' : (a === x.a ? 'ok' : 'bad');
+    else if (ex.mode === 'review') cls = 'bad';
+    const b = el('button', cls + (k === ex.i ? ' cur' : ''), String(x.n));
+    b.onclick = () => { ex.i = k; renderExam(); scrollToCard(); };
+    grp.appendChild(b);
+  });
+
+  // 文章
+  const body = $('exam-body');
+  if (it.p) { renderPassage(X.passages[it.p], it); $('passage').hidden = false; body.classList.add('two'); }
+  else { $('passage').hidden = true; body.classList.remove('two'); }
+
+  // 題目
+  $('eq-num').textContent = `第 ${it.n} 題`;
+  $('eq-text').classList.toggle('prompt', isL);
+  if (isL) $('eq-text').textContent = '🎧 ' + sec.prompt;
+  else if (it.q) $('eq-text').innerHTML = blankHTML(it.q);
+  else $('eq-text').innerHTML = `文章中第 <span class="pn cur">${it.n}</span> 格，要填哪一個？`;
+  if (!isL && reveal && it.q && /_{2,}/.test(it.q)) {
+    $('eq-text').innerHTML = esc(it.q).replace(/_{2,}/g, `<span class="blank filled">${esc(it.o[it.a])}</span>`);
+  }
+  const extra = $('eq-extra'); extra.innerHTML = '';
+  if (it.figure) extra.innerHTML = `<img class="figure" src="${it.figure}" alt="第 ${it.n} 題的圖">`;
+  if (isL) {
+    let h = '<div class="abox"><button class="play" id="btn-play">▶️ 播放錄音</button><div class="abar"><i id="a-prog"></i></div><div class="note" id="a-note"></div></div>';
+    if (it.pic) h += `<figure class="lpic"><figcaption>${esc(it.picLabel || '')}</figcaption><img class="figure" src="${assetURL(it.pic)}" alt="${esc(it.picLabel || '圖片')}"></figure>`;
+    if (reveal && it.script) h += `<details class="script"${ex.mode === 'review' ? ' open' : ''}><summary>📄 錄音原文</summary>${it.script.map(l => `<p>${esc(l)}</p>`).join('')}</details>`;
+    extra.innerHTML = h;
+    $('btn-play').onclick = () => playItem(true);
+    updatePlayUI();
+    if (audioUnlocked && ex.mode !== 'review' && !ex.plays[ex.i] && !answered) setTimeout(() => { if (ex.items[ex.i] === it && !ex.plays[ex.i] && $('screen-exam').classList.contains('active')) playItem(false); }, 350);
+  }
+
+  // 選項
+  const opts = $('eopts'); opts.innerHTML = ''; opts.classList.toggle('imgs', !!it.optImgs); opts.classList.toggle('three', !!it.optImgs && it.optImgs.length === 3);
+  it.o.forEach((o, k) => {
+    const b = el('button', 'opt');
+    b.append(el('span', 'n letter', LETTERS[k]));
+    if (it.optImgs) { b.classList.add('imgopt'); const im = el('img'); im.src = it.optImgs[k]; im.alt = '圖 ' + LETTERS[k]; b.append(im); }
+    else if (it.hideOpts && !reveal) { b.classList.add('hid'); b.append(el('span', null, '（請聽錄音）')); }
+    else b.append(el('span', null, it.figure ? `圖中的 ${o}` : o));
+    if (reveal) {
+      b.disabled = true;
+      if (k === it.a) b.classList.add('ok');
+      else if (k === ex.ans[ex.i]) b.classList.add('bad');
+      else b.classList.add('dim');
+    } else if (ex.ans[ex.i] === k) b.classList.add('sel');
+    b.onclick = () => choose(k);
+    opts.appendChild(b);
+  });
+
+  // 回饋
+  const fb = $('efeedback');
+  fb.textContent = ''; fb.style.color = '';
+  if (reveal) {
+    const a = ex.ans[ex.i];
+    if (a == null) { fb.textContent = `這題沒有作答，正確答案是 ${LETTERS[it.a]}`; fb.style.color = 'var(--slate500)'; }
+    else if (a === it.a) fb.textContent = '🎉 答對了！';
+    else { fb.textContent = `正確答案是 ${LETTERS[it.a]}，你選的是 ${LETTERS[a]}`; fb.style.color = 'var(--red500)'; }
+  }
+
+  // 按鈕
+  const last = ex.i === ex.items.length - 1;
+  $('btn-eprev').disabled = ex.i === 0;
+  $('btn-esubmit').hidden = ex.mode !== 'exam';
+  const nx = $('btn-enext');
+  if (ex.mode === 'review') { nx.textContent = last ? '回成績 ➡️' : '下一題 ➡️'; nx.disabled = false; }
+  else if (ex.mode === 'practice') { nx.textContent = last ? '看成績 🏁' : '下一題 ➡️'; nx.disabled = !answered; }
+  else { nx.textContent = last ? '交卷 🏁' : '下一題 ➡️'; nx.disabled = false; }
+}
+function scrollToCard() { const c = document.querySelector('#screen-exam .card'); if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ behavior: 'smooth' }); }
+
+function choose(k) {
+  const it = ex.items[ex.i];
+  if (ex.mode === 'review') return;
+  if (ex.mode === 'practice') {
+    if (ex.ans[ex.i] != null) return;
+    ex.ans[ex.i] = k;
+    if (k === it.a) { if (ex.source === 'mistakes') removeGept(it); }
+    else recordGept(it, k);
+    updateCounts();
+    renderExam();
+    if (k === it.a && it.X.kind !== 'listen') setTimeout(() => { if (ex.items[ex.i] === it && ex.i < ex.items.length - 1 && ex.mode === 'practice') { ex.i++; renderExam(); } }, 1100);
+  } else {
+    ex.ans[ex.i] = k;
+    renderExam();
+  }
+}
+$('btn-eprev').onclick = () => { if (ex.i > 0) { ex.i--; renderExam(); scrollToCard(); } };
+$('btn-enext').onclick = () => {
+  const last = ex.i === ex.items.length - 1;
+  if (ex.mode === 'review') { if (last) { stopAudio(); showScreen('result'); } else { ex.i++; renderExam(); scrollToCard(); } return; }
+  if (last) { ex.mode === 'exam' ? askSubmit() : finishExam(); return; }
+  ex.i++; renderExam(); scrollToCard();
+};
+$('btn-esubmit').onclick = askSubmit;
+function askSubmit() {
+  const left = ex.ans.filter(a => a == null).length;
+  $('submit-title').textContent = left ? `還有 ${left} 題沒寫` : '全部寫完了！';
+  $('submit-text').textContent = left ? '沒寫的題目會算錯。確定要交卷嗎？' : '確定要交卷看成績嗎？';
+  openModal('modal-submit');
+}
+$('btn-submit-no').onclick = () => { closeModal('modal-submit'); const k = ex.ans.findIndex(a => a == null); if (k >= 0) { ex.i = k; renderExam(); } };
+$('btn-submit-yes').onclick = () => { closeModal('modal-submit'); finishExam(); };
+$('btn-exam-back').onclick = () => { stopTimer(); stopAudio(); goHome(); };
+
+/* ---------- 成績 ---------- */
+function finishExam() {
+  stopTimer(); stopAudio();
+  const its = ex.items, n = its.length;
+  const right = its.filter((it, k) => ex.ans[k] === it.a).length;
+  if (ex.mode === 'exam') {
+    its.forEach((it, k) => { if (ex.ans[k] != null && ex.ans[k] !== it.a) recordGept(it, ex.ans[k]); else if (ex.ans[k] == null) recordGept(it, -1); });
+  }
+  if (ex.source === 'exam') {
+    const best = store.get(K_BEST, {}), k = 'GEPT-' + ex.X.id;
+    if (!(best[k] > right) && !(best[k] === right && best[k + '-t'] <= ex.elapsed)) { best[k] = right; best[k + '-t'] = Math.round(ex.elapsed); store.set(K_BEST, best); }
+  }
+  const pct = right / n;
+  $('r-badge').textContent = pct === 1 ? '🏆' : pct >= .8 ? '🌟' : pct >= .6 ? '😊' : '💪';
+  $('r-title').textContent = pct === 1 ? `${ex.title} 全部答對！` : `${ex.title} 寫完囉！`;
+  $('r-score').textContent = `${right} / ${n}`;
+  $('r-time').textContent = `⏱ 花了 ${fmtTime(ex.elapsed)}`;
+  // 各部分分數
+  const st = $('r-stats'); st.innerHTML = '';
+  const groups = [];
+  its.forEach((it, k) => { const key = it.X.sections[it.si].short; let g = groups.find(x => x.key === key); if (!g) { g = { key, r: 0, t: 0 }; groups.push(g); } g.t++; if (ex.ans[k] === it.a) g.r++; });
+  st.style.gridTemplateColumns = `repeat(${Math.min(groups.length, 4)},1fr)`;
+  groups.forEach(g => { const d = el('div', 'stat'); d.append(el('b', null, `${g.r}/${g.t}`), el('span', null, g.key)); st.appendChild(d); });
+  // 錯題列表
+  const ul = $('r-list'); ul.innerHTML = '';
+  const wrong = its.map((it, k) => ({ it, a: ex.ans[k] })).filter(x => x.a !== x.it.a);
+  $('r-list-title').textContent = wrong.length ? `答錯的題目（${wrong.length} 題，已放進英檢錯題本）` : '沒有答錯的題目 🎉';
+  wrong.forEach(w => ul.appendChild(geptItem(w.it, w.a == null || w.a < 0 ? '（沒有作答）' : ((w.it.optImgs || w.it.figure) ? `圖 ${LETTERS[w.a]}` : `${LETTERS[w.a]}. ${w.it.o[w.a]}`))));
+  if (pct === 1) confetti();
+  showScreen('result');
+}
+$('btn-review').onclick = () => {
+  ex.mode = 'review'; ex.plays = [];
+  const k = ex.items.findIndex((it, j) => ex.ans[j] !== it.a);
+  ex.i = k >= 0 ? k : 0;
+  showScreen('exam'); renderExam();
+};
+$('btn-exam-again').onclick = () => {
+  if (ex.source === 'mistakes') { const items = geptMistakes().map(itemOf).filter(Boolean); if (items.length) startExam(items, null, 'practice', 'mistakes'); else showMistakeScreen(); }
+  else askMode(ex.X);
+};
+$('btn-result-back').onclick = goHome;
+
+/* 英檢錯題的清單項目 */
+function passageText(P) {
+  if (P.kind === 'text') return P.paras.join(' ');
+  if (P.kind === 'html') return P.text;
+  if (P.kind === 'chat') return P.msgs.map(m => `${m[0]}: ${m[2]}`).join('\n');
+  if (P.kind === 'mail') return `Subject: ${P.mail.subject}\n` + P.mail.body.join('\n').replace(/<[^>]+>/g, ' ') + '\n' + P.notice.body;
+  return '';
+}
+function geptItem(it, yours, count) {
+  const li = el('li', 'item');
+  const info = el('div', 'info');
+  const isL = it.X.kind === 'listen';
+  const qt = isL ? '🎧 ' + (it.lq || it.X.sections[it.si].prompt) : (it.q ? it.q : `（段落填空）文章第 ${it.n} 格`);
+  info.append(el('div', 'meta', `${it.X.title}・第 ${it.n} 題・${it.X.sections[it.si].short}`), el('div', 'q', qt));
+  const ansTxt = (it.optImgs || it.figure) ? `圖 ${LETTERS[it.a]}` : `${LETTERS[it.a]}. ${it.o[it.a]}`;
+  info.append(el('div', 'ans', '✓ ' + ansTxt));
+  const meta = el('div', 'meta');
+  if (yours) meta.append(el('span', 'yours', '✗ 你選：' + yours));
+  if (count) meta.append(el('span', null, `錯 ${count} 次`));
+  info.append(meta);
+  if (isL && it.script) {
+    const d = el('details', 'src'); d.append(el('summary', null, '📄 錄音原文'));
+    const t = el('div'); t.style.whiteSpace = 'pre-line'; t.textContent = it.script.join('\n'); d.append(t);
+    info.append(d);
+  }
+  if (it.p) {
+    const d = el('details', 'src'); d.append(el('summary', null, '📄 看原文'));
+    const t = el('div'); t.style.whiteSpace = 'pre-line'; t.textContent = passageText(it.X.passages[it.p]); d.append(t);
+    info.append(d);
+  }
+  li.append(info);
+  if (isL && it.audio) { const sp = el('button', 'icon-btn'); sp.textContent = '🔊'; sp.title = '聽錄音'; sp.onclick = () => playAsset(it.audio); li.append(sp); }
+  return li;
+}
+
+
+/* ======================= 首頁、錯題本 ======================= */
+function updateCounts() { $('gept-mistake-count').textContent = geptMistakes().length; }
+function renderHome() { renderExamList(); updateCounts(); }
+function goHome() { renderHome(); showScreen('home'); }
+function showMistakeScreen() {
+  const gl = geptMistakes().map(m => ({ m, it: itemOf(m) })).filter(x => x.it).sort((a, b) => a.it.X.id.localeCompare(b.it.X.id) || a.it.n - b.it.n);
+  const ul = $('mistake-list'); ul.innerHTML = '';
+  if (!gl.length) ul.appendChild(el('li', 'empty', '目前沒有錯題，太棒了！'));
+  gl.forEach(x => ul.appendChild(geptItem(x.it, x.m.yours, x.m.count)));
+  $('mistake-course').textContent = '英檢模擬考';
+  $('btn-practice-mistakes').hidden = !gl.length;
+  $('btn-clear-mistakes').hidden = !gl.length;
+  showScreen('mistakes');
+}
+$('btn-gept-mistakes').onclick = showMistakeScreen;
+$('btn-mistakes-back').onclick = () => { stopAudio(); goHome(); };
+$('btn-practice-mistakes').onclick = () => { const items = geptMistakes().map(itemOf).filter(Boolean); if (items.length) startExam(items, null, 'practice', 'mistakes'); };
+$('btn-clear-mistakes').onclick = () => { $('confirm-title').textContent = '確定要清空英檢錯題本嗎？'; openModal('modal-confirm'); };
+$('btn-confirm-no').onclick = () => closeModal('modal-confirm');
+$('btn-confirm-yes').onclick = () => { store.set(K_MISTAKE, loadAllMistakes().filter(m => m.course !== 'GEPT')); closeModal('modal-confirm'); updateCounts(); showMistakeScreen(); };
+
+renderHome();
+</script>
+</body>
+</html>
